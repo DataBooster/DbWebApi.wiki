@@ -35,7 +35,7 @@ namespace SampleDbWebApi.Controllers
 }
 ```
 That's it!  
-ExecuteDbApi is an extension method provided by DbWebApi library.
+ExecuteDbApi is an extension method to ApiController provided by DbWebApi library.
 ``` CSharp
 public static HttpResponseMessage ExecuteDbApi(this ApiController apiController,
                                                string sp, IDictionary<string, object> parameters)
