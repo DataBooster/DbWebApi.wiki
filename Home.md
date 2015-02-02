@@ -35,7 +35,7 @@ namespace SampleDbWebApi.Controllers
 }
 ```
 That's it!
-
+  
 ExecuteDbApi is an extension method provided by DbWebApi library.
 ``` CSharp
 public static HttpResponseMessage ExecuteDbApi(this ApiController apiController,
@@ -45,6 +45,7 @@ public static HttpResponseMessage ExecuteDbApi(this ApiController apiController,
 ```
 
 - Web.config
+  
 "DataBooster.DbWebApi.MainConnection" is the only one configuration item needs to be customized:
 ``` Xml
 	<connectionStrings>
