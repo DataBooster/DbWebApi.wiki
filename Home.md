@@ -59,4 +59,8 @@ There are 4 NuGet packages for 4 differenct versions of ADO.NET providers:
 - [DataBooster.DbWebApi.Oracle.ODP - DbWebApi for Oracle (use ODP.NET Provider)](http://www.nuget.org/packages/DataBooster.DbWebApi.Oracle.ODP)
 - [DataBooster.DbWebApi.Oracle.DataDirect - DbWebApi for Oracle (use DataDirect Provider)](http://www.nuget.org/packages/DataBooster.DbWebApi.Oracle.DataDirect)
 
+For Oracle versions always contain the support for SQL Server. To switch from Oracle to SQL Server, simply change the providerName and connectionString of connectionStrings "DataBooster.DbWebApi.MainConnection" in your web.config.
+To switch from above one NuGet package to another NuGet Package, simply uninstall one and install another from NuGet Package Manager.
+
 ## Examples
+
