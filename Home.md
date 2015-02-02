@@ -26,7 +26,7 @@ namespace SampleDbWebApi.Controllers
         [HttpPost]
         [HttpPut]
         [HttpDelete]
-        [CustomPermissionFilter]
+        [DbWebApiAuthorize]
         public HttpResponseMessage Execute(string sp, IDictionary<string, object> parameters)
         {
             return this.ExecuteDbApi(sp, parameters);
@@ -64,5 +64,5 @@ To switch from above one NuGet package to another NuGet Package, simply uninstal
 
 ## Examples
 
-Please refer to example ASP.NET MVC 4 Web application MyDbWebApi in https://github.com/DataBooster/DbWebApi/tree/master/Examples/MyDbWebApi
+Please refer to example ASP.NET MVC 4 Web Application - MyDbWebApi in https://github.com/DataBooster/DbWebApi/tree/master/Examples/MyDbWebApi
 
