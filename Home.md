@@ -20,18 +20,18 @@ using DataBooster.DbWebApi;
 
 namespace SampleDbWebApi.Controllers
 {
-	public class DbWebApiController : ApiController
-	{
-			[HttpGet]
-			[HttpPost]
-			[HttpPut]
-			[HttpDelete]
-			[CustomPermissionFilter]
-			public HttpResponseMessage Execute(string sp, IDictionary<string, object> parameters)
-			{
-				return this.ExecuteDbApi(sp, parameters);
-			}
-	}
+    public class DbWebApiController : ApiController
+    {
+        [HttpGet]
+        [HttpPost]
+        [HttpPut]
+        [HttpDelete]
+        [CustomPermissionFilter]
+        public HttpResponseMessage Execute(string sp, IDictionary<string, object> parameters)
+        {
+            return this.ExecuteDbApi(sp, parameters);
+        }
+    }
 }
 ```
 That's it!  
