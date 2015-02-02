@@ -39,7 +39,7 @@ ExecuteDbApi is an extension method to ApiController provided by DbWebApi librar
 ``` CSharp
 public static HttpResponseMessage ExecuteDbApi(this ApiController apiController,
                                                string sp, IDictionary<string, object> parameters)
-// sp:         Specifies the fully qualified name of database stored procedures or functions
+// sp:         Specifies the fully qualified name of database stored procedure or function
 // parameters: Specifies required parameters as name-value pairs
 ```
 
