@@ -58,18 +58,19 @@ public static HttpResponseMessage ExecuteDbApi(this ApiController apiController,
 For example, a SQL Server Stored Procedure:  
 ``` SQL
 ALTER PROCEDURE dbo.prj_GetRule
-    @inRuleDate  DATETIME,
+    @inRuleDate  datetime,
     @inRuleId    int,
     @inWeight    float(6) = 0.1,
-    @outRuleDesc VARCHAR(256) = NULL OUTPUT
+    @outRuleDesc varchar(256) = NULL OUTPUT
 AS  ...
 ```
 The request JSON should like:  
+``` JSON
 {
     inRuleDate: "2015-02-03T00:00:00Z",
     inRuleId: 108
 }
-
+```
 
 ## NuGet
 There are 4 NuGet packages for 4 differenct versions of ADO.NET providers:
