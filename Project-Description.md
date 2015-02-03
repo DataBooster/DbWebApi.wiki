@@ -75,13 +75,13 @@ The request JSON should like:
 ```
 -- Accept Response MediaTypes: 
 1) JSON (default)  
-    Specify in request header:  
-    Accept: application/json  
-    or  
-    Accept: text/json  
-    or specify in query string: ?format=json  
-       (e.g. http://BaseUrl/YourDatabase.dbo.prj_GetRule?format=json)  
-    or specify in UriPathExtension which depends your url routing.  
+>    Specify in request header:  
+>    Accept: application/json  
+>    or  
+>    Accept: text/json  
+>    or specify in query string: ?format=json  
+>       (e.g. http://BaseUrl/YourDatabase.dbo.prj_GetRule?format=json)  
+>    or specify in UriPathExtension which depends on your url routing.  
 2) XML  
     Specify in request header:  
     Accept: application/xml  
@@ -89,14 +89,22 @@ The request JSON should like:
     Accept: text/xml  
     or specify in query string: ?format=xml  
        (e.g. http://BaseUrl/YourDatabase.dbo.prj_GetRule?format=xml)  
-    or specify in UriPathExtension which depends your url routing.  
+    or specify in UriPathExtension which depends on your url routing.  
 3) CSV
     Specify in request header:  
     Accept: text/csv  
     or specify in query string: ?format=csv  
        (e.g. http://BaseUrl/YourDatabase.dbo.prj_GetRule?format=csv)  
-    or specify in UriPathExtension which depends your url routing.  
+    or specify in UriPathExtension which depends on your url routing.  
     Notes: current implementation CSV response will only return the first result set if your stored procedure has multiple result sets. It's considering to allow client to specify which result set to return in future releases.  
+
+- Response body formats  
+1) application/json, text/json  
+
+2) application/xml, text/xml  
+
+3) text/csv  
+
 
 
 ## NuGet
