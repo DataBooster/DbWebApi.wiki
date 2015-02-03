@@ -40,7 +40,7 @@ ExecuteDbApi is an extension method to ApiController provided by DbWebApi librar
 public static HttpResponseMessage ExecuteDbApi(this ApiController apiController,
                                                string sp, IDictionary<string, object> parameters)
 // sp:         Specifies the fully qualified name of database stored procedure or function
-// parameters: Specifies required parameters as name-value pairs
+// parameters: Specifies required input-parameters as name-value pairs
 ```
 
 
@@ -51,6 +51,25 @@ public static HttpResponseMessage ExecuteDbApi(this ApiController apiController,
   <add name="DataBooster.DbWebApi.MainConnection" providerName="System.Data.SqlClient" connectionString="Data Source=.\SQLEXPRESS;Initial Catalog=SAMPLEDB;Integrated Security=SSPI" />
 </connectionStrings>
 ```
+
+- Client Request
+-- Url: As registered in your WebApiConfig Routes (e.g. http://BaseUrl/Your.StoredProcedure.FullyQualifiedName)
+-- Input Parameters: Only required input-parameters of the stored procedure/function need to be specified in your request body as JSON format (Content-Type: application/json). Don't put parameter prefix ('@' or ':') in the JSON body.  
+For example, a SQL Server Stored Procedure:  
+``` SQL
+ALTER PROCEDURE dbo.prj_GetRule
+    @inRuleDate  DATETIME,
+    @inRuleId    int,
+    @inWeight    float(6) = 0.1,
+    @outRuleDesc VARCHAR(256) = NULL OUTPUT
+AS  ...
+```
+The request JSON should like:  
+{
+    inRuleDate: "2015-02-03T00:00:00Z",
+    inRuleId: 108
+}
+
 
 ## NuGet
 There are 4 NuGet packages for 4 differenct versions of ADO.NET providers:
