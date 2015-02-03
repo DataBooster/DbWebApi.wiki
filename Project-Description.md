@@ -210,6 +210,9 @@ COL_1,COL_2,COL_3,COL_4,COL_5
 2015-01-31,3.14159,,9876541.230091,3
 ```
 
+Notes:  
+    JSON and XML respone are constructed completely in Web API server before sending to the client, so you might  encounter OutOfMemoryException if the client wants to receive huge amounts of data. However, JSON can be sufficient in most application scenarios with its simplicity. And after all, process data as close to where the data physically resides as possible, this is a basic principle of big data processing. - Simplifying the complexity as early as possible.
+
 ## NuGet
 There are 4 NuGet packages for 4 differenct versions of ADO.NET providers:
 - [DbWebApi for SQL Server](http://www.nuget.org/packages/DataBooster.DbWebApi.SqlServer)
