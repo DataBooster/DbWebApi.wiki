@@ -75,12 +75,12 @@ The request JSON should like:
 ```
 -- Accept Response MediaType:  
 1. JSON (default)  
->    Specify in request header:
-    Accept: application/json  
-    or  
-    Accept: text/json  
+    Specify in request heade:
+    Accept: application/json
+    or
+    Accept: text/json
     or specify in query string: ?format=json  
-       (e.g. http://BaseUrl/YourDatabase.dbo.prj_GetRule?format=json)  
+       (e.g. http://BaseUrl/YourDatabase.dbo.prj_GetRule?format=json)
     or specify in UriPathExtension which depends on your url routing.
 2. XML  
     Specify in request header:  
