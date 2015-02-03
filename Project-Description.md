@@ -171,10 +171,29 @@ The request JSON should like:
       </BindableDynamicObject>
     </ArrayOfBindableDynamicObject>
     <ArrayOfBindableDynamicObject>
-      <BindableDynamicObject/>
+      <BindableDynamicObject>
+        <COL_A xmlns:d5p1="http://www.w3.org/2001/XMLSchema" i:type="d5p1:int" xmlns="">100</COL_A>
+        <COL_B xmlns:d5p1="http://www.w3.org/2001/XMLSchema" i:type="d5p1:string" xmlns="">fooA</COL_B>
+        <COL_C xmlns:d5p1="http://www.w3.org/2001/XMLSchema" i:type="d5p1:int" xmlns="">0</COL_C>
+      </BindableDynamicObject>
+      <BindableDynamicObject>
+        <COL_A xmlns:d5p1="http://www.w3.org/2001/XMLSchema" i:type="d5p1:int" xmlns="">200</COL_A>
+        <COL_B xmlns:d5p1="http://www.w3.org/2001/XMLSchema" i:type="d5p1:string" xmlns="">fooB</COL_B>
+        <COL_C i:nil="true" xmlns=""/>
+      </BindableDynamicObject>
+      <BindableDynamicObject>
+        <COL_A xmlns:d5p1="http://www.w3.org/2001/XMLSchema" i:type="d5p1:int" xmlns="">300</COL_A>
+        <COL_B xmlns:d5p1="http://www.w3.org/2001/XMLSchema" i:type="d5p1:string" xmlns="">fooC</COL_B>
+        <COL_C xmlns:d5p1="http://www.w3.org/2001/XMLSchema" i:type="d5p1:int" xmlns="">1</COL_C>
+      </BindableDynamicObject>
     </ArrayOfBindableDynamicObject>
     <ArrayOfBindableDynamicObject>
-      <BindableDynamicObject/>
+      <BindableDynamicObject>
+        <NOTE xmlns:d5p1="http://www.w3.org/2001/XMLSchema" i:type="d5p1:string" xmlns="">Test1 for the third result set</NOTE>
+      </BindableDynamicObject>
+      <BindableDynamicObject>
+        <NOTE xmlns:d5p1="http://www.w3.org/2001/XMLSchema" i:type="d5p1:string" xmlns="">Test2 for the third result set</NOTE>
+      </BindableDynamicObject>
     </ArrayOfBindableDynamicObject>
   </ResultSets>
   <ReturnValue i:nil="true" />
