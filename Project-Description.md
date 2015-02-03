@@ -75,15 +75,15 @@ The request JSON should like:
 ```
 -- Accept Response MediaType:  
 1. JSON (default)  
->    Specify in request header:  
+>    Specify in request header:
     Accept: application/json  
     or  
     Accept: text/json  
     or specify in query string: ?format=json  
        (e.g. http://BaseUrl/YourDatabase.dbo.prj_GetRule?format=json)  
-    or specify in UriPathExtension which depends on your url routing.  
+    or specify in UriPathExtension which depends on your url routing.
 2. XML  
->    Specify in request header:  
+    Specify in request header:  
     Accept: application/xml  
     or  
     Accept: text/xml  
@@ -91,7 +91,7 @@ The request JSON should like:
        (e.g. http://BaseUrl/YourDatabase.dbo.prj_GetRule?format=xml)  
     or specify in UriPathExtension which depends on your url routing.  
 3. CSV
->    Specify in request header:  
+    Specify in request header:  
     Accept: text/csv  
     or specify in query string: ?format=csv  
        (e.g. http://BaseUrl/YourDatabase.dbo.prj_GetRule?format=csv)  
