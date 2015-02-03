@@ -141,7 +141,34 @@ The request JSON should like:
   </OutputParameters>
   <ResultSets>
     <ArrayOfBindableDynamicObject>
-      <BindableDynamicObject/>
+      <BindableDynamicObject>
+        <COL_1 xmlns:d5p1="http://www.w3.org/2001/XMLSchema" i:type="d5p1:dateTime" xmlns="">2015-02-03T00:00:00</COL_1>
+        <COL_2 xmlns:d5p1="http://www.w3.org/2001/XMLSchema" i:type="d5p1:decimal" xmlns="">3.14159</COL_2>
+        <COL_3 xmlns:d5p1="http://www.w3.org/2001/XMLSchema" i:type="d5p1:string" xmlns="">Hello World1</COL_3>
+        <COL_4 i:nil="true" xmlns=""/>
+        <COL_5 xmlns:d5p1="http://www.w3.org/2001/XMLSchema" i:type="d5p1:int" xmlns="">0</COL_5>
+      </BindableDynamicObject>
+      <BindableDynamicObject>
+        <COL_1 xmlns:d5p1="http://www.w3.org/2001/XMLSchema" i:type="d5p1:dateTime" xmlns="">2015-02-02T00:00:00</COL_1>
+        <COL_2 xmlns:d5p1="http://www.w3.org/2001/XMLSchema" i:type="d5p1:decimal" xmlns="">3.14159</COL_2>
+        <COL_3 i:nil="true" xmlns=""/>
+        <COL_4 xmlns:d5p1="http://www.w3.org/2001/XMLSchema" i:type="d5p1:decimal" xmlns="">1234567.800099</COL_4>
+        <COL_5 xmlns:d5p1="http://www.w3.org/2001/XMLSchema" i:type="d5p1:int" xmlns="">1</COL_5>
+      </BindableDynamicObject>
+      <BindableDynamicObject>
+        <COL_1 xmlns:d5p1="http://www.w3.org/2001/XMLSchema" i:type="d5p1:dateTime" xmlns="">2015-02-01T00:00:00</COL_1>
+        <COL_2 xmlns:d5p1="http://www.w3.org/2001/XMLSchema" i:type="d5p1:decimal" xmlns="">3.14159</COL_2>
+        <COL_3 xmlns:d5p1="http://www.w3.org/2001/XMLSchema" i:type="d5p1:string" xmlns="">Hello World3</COL_3>
+        <COL_4 i:nil="true" xmlns=""/>
+        <COL_5 xmlns:d5p1="http://www.w3.org/2001/XMLSchema" i:type="d5p1:int" xmlns="">2</COL_5>
+      </BindableDynamicObject>
+      <BindableDynamicObject>
+        <COL_1 xmlns:d5p1="http://www.w3.org/2001/XMLSchema" i:type="d5p1:dateTime" xmlns="">2015-01-31T00:00:00</COL_1>
+        <COL_2 xmlns:d5p1="http://www.w3.org/2001/XMLSchema" i:type="d5p1:decimal" xmlns="">3.14159</COL_2>
+        <COL_3 i:nil="true" xmlns=""/>
+        <COL_4 xmlns:d5p1="http://www.w3.org/2001/XMLSchema" i:type="d5p1:decimal" xmlns="">9876541.230091</COL_4>
+        <COL_5 xmlns:d5p1="http://www.w3.org/2001/XMLSchema" i:type="d5p1:int" xmlns="">3</COL_5>
+      </BindableDynamicObject>
     </ArrayOfBindableDynamicObject>
     <ArrayOfBindableDynamicObject>
       <BindableDynamicObject/>
@@ -155,6 +182,7 @@ The request JSON should like:
 ```
 
 3. text/csv  
+
 
 
 
