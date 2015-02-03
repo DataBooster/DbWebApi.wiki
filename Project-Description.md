@@ -53,8 +53,10 @@ public static HttpResponseMessage ExecuteDbApi(this ApiController apiController,
 ```
 
 - Client Request  
--- Url: As registered in your WebApiConfig Routes (e.g. http://BaseUrl/Your.StoredProcedure.FullyQualifiedName)  
--- Input Parameters: Only required input-parameters of the stored procedure/function need to be specified in your request body as JSON format (Content-Type: application/json). Don't put parameter prefix ('@' or ':') in the JSON body.  
+-- Url:  
+As registered in your WebApiConfig Routes (e.g. http://BaseUrl/Your.StoredProcedure.FullyQualifiedName)  
+-- Input Parameters:  
+Only required input-parameters of the stored procedure/function need to be specified in your request body as JSON format (Content-Type: application/json). Don't put parameter prefix ('@' or ':') in the JSON body.  
 For example, a SQL Server Stored Procedure:  
 ``` SQL
 ALTER PROCEDURE dbo.prj_GetRule
@@ -71,6 +73,16 @@ The request JSON should like:
     inRuleId: 108
 }
 ```
+-- Accept Response MediaType:  
+1) JSON (default)  
+   Specify in request header,  
+   Accept: application/json  
+   or  
+   Accept: text/json  
+   or specify in query string: ?format=json  
+      (e.g. http://BaseUrl/YourDatabase.dbo.prj_GetRule?format=json)  
+   or specify in UriPathExtension which depends your url routing.  
+2) XML  
 
 ## NuGet
 There are 4 NuGet packages for 4 differenct versions of ADO.NET providers:
