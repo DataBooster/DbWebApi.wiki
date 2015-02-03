@@ -11,7 +11,7 @@ DbWebApi is a .Net library that implement an entirely generic Web API for data-d
 
 ## Usage
 
-- ApiController:
+#### ApiController:
 ``` CSharp
 using System.Net.Http;
 using System.Web.Http;
@@ -43,8 +43,7 @@ public static HttpResponseMessage ExecuteDbApi(this ApiController apiController,
 // parameters: Specifies required input-parameters as name-value pairs
 ```
 
-
-- Web.config  
+#### Web.config  
 "DataBooster.DbWebApi.MainConnection" is the only one configuration item needs to be customized:
 ``` Xml
 <connectionStrings>
@@ -52,8 +51,8 @@ public static HttpResponseMessage ExecuteDbApi(this ApiController apiController,
 </connectionStrings>
 ```
 
-- Client Request  
--- Url:  
+#### Client Request  
+##### Url:  
 As registered in your WebApiConfig Routes (e.g. http://BaseUrl/Your.StoredProcedure.FullyQualifiedName)  
 -- Input Parameters:  
 Only required input-parameters of the stored procedure/function need to be specified in your request body as JSON format (Content-Type: application/json). Don't put parameter prefix ('@' or ':') in the JSON body.  
@@ -73,7 +72,7 @@ The request JSON should like:
     inRuleId: 108
 }
 ```
--- Accept Response MediaType:  
+##### Accept Response MediaType:  
 1. JSON (default)  
     Specify in request heade:  
     Accept: application/json  
