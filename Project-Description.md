@@ -98,7 +98,7 @@ The request JSON should like:
     or specify in UriPathExtension which depends on your url routing.  
     Notes: current implementation CSV response will only return the first result set if your stored procedure has multiple result sets. It's considering to allow client to specify which result set to return in future releases.  
 
-- Response body formats  
+#### Response body formats  
 1. application/json, text/json  
     Sample:  
 ``` JSON
@@ -114,11 +114,11 @@ The request JSON should like:
     [
       {"COL_A":100,"COL_B":"fooA","COL_C":0},
       {"COL_A":200,"COL_B":"fooB","COL_C":null},
-      {"COL_A":300,"COL_B":"fooC","COL_C":1},
+      {"COL_A":300,"COL_B":"fooC","COL_C":1}
     ],
     [
        {"NOTE":"Test1 for the third result set"},
-       {"NOTE":"Test2 for the third result set"},
+       {"NOTE":"Test2 for the third result set"}
     ]
   ],
   "OutputParameters":
@@ -129,8 +129,8 @@ The request JSON should like:
   },
   "ReturnValue":0
 }
-
 ```
+
 2. application/xml, text/xml  
 
 3. text/csv  
