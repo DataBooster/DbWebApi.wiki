@@ -131,6 +131,28 @@ The request JSON should like:
 ```
 
 2. application/xml, text/xml  
+    Sample:
+``` XML
+<StoredProcedureResponse xmlns:i="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://schemas.datacontract.org/2004/07/DbParallel.DataAccess">
+  <OutputParameters>
+    <outRuleDesc xmlns:d5p1="http://www.w3.org/2001/XMLSchema" i:type="d5p1:string" xmlns="">This is a test output parameter value.</outRuleDesc>
+    <outSumTotal xmlns:d5p1="http://www.w3.org/2001/XMLSchema" i:type="d5p1:decimal" xmlns="">888888.88</outSumTotal>
+    <outRC1 i:nil="true" xmlns="" />
+  </OutputParameters>
+  <ResultSets>
+    <ArrayOfBindableDynamicObject>
+      <BindableDynamicObject/>
+    </ArrayOfBindableDynamicObject>
+    <ArrayOfBindableDynamicObject>
+      <BindableDynamicObject/>
+    </ArrayOfBindableDynamicObject>
+    <ArrayOfBindableDynamicObject>
+      <BindableDynamicObject/>
+    </ArrayOfBindableDynamicObject>
+  </ResultSets>
+  <ReturnValue i:nil="true" />
+</StoredProcedureResponse>
+```
 
 3. text/csv  
 
