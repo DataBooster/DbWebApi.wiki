@@ -102,6 +102,33 @@ The request JSON should like:
 1. application/json, text/json  
     Sample:  
 ``` JSON
+{
+  "ResultSets":
+  [
+    [
+      {"COL_1":"2015-02-03T00:00:00","COL_2":3.14159,"COL_3":"Hello World1","COL_4":null, "COL_5":0},
+      {"COL_1":"2015-02-02T00:00:00","COL_2":3.14159,"COL_3":null,"COL_4":1234567.800099, "COL_5":1},
+      {"COL_1":"2015-02-01T00:00:00","COL_2":3.14159,"COL_3":"Hello World3","COL_4":null, "COL_5":2},
+      {"COL_1":"2015-01-31T00:00:00","COL_2":3.14159,"COL_3":null,"COL_4":9876541.230091, "COL_5":3}
+    ],
+    [
+      {"COL_A":100,"COL_B":"fooA","COL_C":0},
+      {"COL_A":200,"COL_B":"fooB","COL_C":null},
+      {"COL_A":300,"COL_B":"fooC","COL_C":1},
+    ],
+    [
+       {"NOTE":"Test1 for the third result set"},
+       {"NOTE":"Test2 for the third result set"},
+    ]
+  ],
+  "OutputParameters":
+  {
+    "outRuleDesc":"This is a test output parameter value.",
+    "outSumTotal":888888.88,
+    "outRC1":null
+  },
+  "ReturnValue":0
+}
 
 ```
 2. application/xml, text/xml  
