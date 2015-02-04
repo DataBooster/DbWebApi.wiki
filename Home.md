@@ -213,8 +213,8 @@ COL_1,COL_2,COL_3,COL_4,COL_5
 Notes:  
 > JSON and XML respones are constructed completely in Web API server before sending to the client, so you might  encounter OutOfMemoryException if the client wants to receive huge amounts of data. However, JSON can be sufficient in most application scenarios with its simplicity. And after all, process data as close to where the data physically resides as possible, this is a basic principle of big data processing. (i.e. Simplifying the complexity as early as possible.)  
 
-For most of Web applications, the final data are for human eyes to read.
-
+>For most of Web applications, the final data are for human eyes to read.
+>For some systems integration, CSV format is also widely used for data filling. It's mostly waste of human resources to design such SSIS packages one by one, and to maintain such encumbrances for ever. It's time for machine to do such mechanical process, let DbWebApi serve as the machine. No more mechanical designs, no more packages, no more configurations, no more deployments and no more maintenances. 
 
 
 ## NuGet
