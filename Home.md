@@ -245,6 +245,6 @@ To switch above from one NuGet package to another NuGet Package, simply uninstal
 
 ## Examples
 
-Please refer to example ASP.NET MVC 4 Web Application - MyDbWebApi in https://github.com/DataBooster/DbWebApi/tree/master/Examples/MyDbWebApi
+Please refer to example project - MyDbWebApi in https://github.com/DataBooster/DbWebApi/tree/master/Examples/MyDbWebApi
 
-The example project also requires Visual Studio 2010 or above.
+The example project also requires Visual Studio 2010 or above with ASP.NET MVC 4 installed.
