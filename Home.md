@@ -220,7 +220,7 @@ Notes:
 For JSON and XML responses, detail exception will be encapsulated into HttpResponseMessage with HTTP 500 error status if the Web API service encounters any problems. For the verbosity of errors to show in client side, it depends on your IncludeErrorDetailPolicy in HttpConfiguration. However, because CSV respone uses a push stream, the client side will always receive a HTTP 200 OK header without Content-Length field. If the server side encounter any exception subsequently, it would simply interrupt the http connection and the client would get a Receive Failure without any detail exception message.
 
 ### Permission Control
-The example code shows using an authorization filter to restrict which user can execute which stored procedure, that will integrate with your own implementation of permissions checking.
+The example project shows using an authorization filter [DbWebApiAuthorize] to restrict which user can execute which stored procedure, that will integrate with your own implementation of permissions checking.
 ``` CSharp
     public class MyDbWebApiAuthorization : IDbWebApiAuthorization
     {
