@@ -109,8 +109,17 @@ The request JSON should like:
     or specify in UriPathExtension which depends on your url routing  
        (e.g. http://BaseUrl/YourDatabase.dbo.prj_GetRule/csv)  
     Notes: current implementation CSV response will only return the first result set if your stored procedure has multiple result sets. It's considering to allow client to specify which result set to return in future releases.  
+5. Other MediaTypes
+    To support other MediaType, you can create a new class that implements the interface **IFormatPlug**, and register it in your HttpConfiguration. Just like following CSV and xlsx did:
+``` CSharp
+    public static void RegisterDbWebApi(this HttpConfiguration config)
+    {
+        config.AddFormatPlug(new CsvFormatPlug());
+        config.AddFormatPlug(new XlsxFormatPlug());
+    }
+```
 
-#### Response Internal Structure
+#### Response internal structure
 ``` CSharp
     public class StoredProcedureResponse
     {
