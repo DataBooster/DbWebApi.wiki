@@ -110,6 +110,16 @@ The request JSON should like:
        (e.g. http://BaseUrl/YourDatabase.dbo.prj_GetRule/csv)  
     Notes: current implementation CSV response will only return the first result set if your stored procedure has multiple result sets. It's considering to allow client to specify which result set to return in future releases.  
 
+#### Response Internal Structure
+``` CSharp
+    public class StoredProcedureResponse
+    {
+        public List<List<BindableDynamicObject>> ResultSets { get; set; }
+        public BindableDynamicObject OutputParameters { get; set; }
+        public object ReturnValue { get; set; }
+    }
+```
+
 #### Response body formats  
 ##### application/json, text/json  
     Sample:  
