@@ -170,7 +170,7 @@ The request JSON should like:
 ##### application/xml, text/xml  
     Sample:
 ``` XML
-<StoredProcedureResponse xmlns:x="http://www.w3.org/2001/XMLSchema" xmlns:i="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://schemas.datacontract.org/2004/07/DbParallel.DataAccess">
+<ResponseRoot xmlns:x="http://www.w3.org/2001/XMLSchema" xmlns:i="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://schemas.datacontract.org/2004/07/DbParallel.DataAccess">
   <OutputParameters>
     <outRuleDesc i:type="x:string" xmlns="">This is a test output parameter value.</outRuleDesc>
     <outSumTotal i:type="x:decimal" xmlns="">888888.88</outSumTotal>
@@ -234,7 +234,7 @@ The request JSON should like:
     </ArrayOfBindableDynamicObject>
   </ResultSets>
   <ReturnValue i:nil="true" />
-</StoredProcedureResponse>
+</ResponseRoot>
 ```
 
 ##### text/csv  
