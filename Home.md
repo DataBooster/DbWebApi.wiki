@@ -3,7 +3,7 @@
 ### What is it?
 
 Access SQL Server or Oracle package, stored procedure or function in this way: 
-http://BaseUrl/fully_qualified_name_of_stored_procedure/mediatype  
+{"http://BaseUrl/fully_qualified_name_of_stored_procedure/mediatype"}  
 from any http client. For examples,
 
 **SQL Server**:
