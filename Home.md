@@ -7,16 +7,16 @@ Access SQL Server or Oracle package, stored procedure or function in this way:
 from any http client. For examples,
 
 **SQL Server**:
-* 'http://dbwebapi.dev.com/sqldev/TestDb.dbo.sp_GetData/json'
-* http://dbwebapi.dev.com/sqldev/TestDb.dbo.sp_GetData/xml
-* http://dbwebapi.dev.com/sqldev/TestDb.dbo.sp_GetData/xlsx?filename=Rpt2015
-* http://dbwebapi.dev.com/sqldev/TestDb.dbo.sp_GetData/csv?resultset=0&filename=Rpt2015
+* "http://dbwebapi.dev.com/sqldev/TestDb.dbo.sp_GetData/json"
+* "http://dbwebapi.dev.com/sqldev/TestDb.dbo.sp_GetData/xml"
+* "http://dbwebapi.dev.com/sqldev/TestDb.dbo.sp_GetData/xlsx?filename=Rpt2015"
+* "http://dbwebapi.dev.com/sqldev/TestDb.dbo.sp_GetData/csv?resultset=0&filename=Rpt2015"
 
 **Oracle**:
-* http://dbwebapi.dev.com/oradev/test_schema.prj_package.get_data/json
-* http://dbwebapi.dev.com/oradev/test_schema.prj_package.get_data/xml
-* http://dbwebapi.dev.com/oradev/test_schema.prj_package.get_data/xlsx?filename=Rpt2015
-* http://dbwebapi.dev.com/oradev/test_schema.prj_package.get_data/csv?resultset=0&filename=Rpt2015
+* "http://dbwebapi.dev.com/oradev/test_schema.prj_package.get_data/json"
+* "http://dbwebapi.dev.com/oradev/test_schema.prj_package.get_data/xml"
+* "http://dbwebapi.dev.com/oradev/test_schema.prj_package.get_data/xlsx?filename=Rpt2015"
+* "http://dbwebapi.dev.com/oradev/test_schema.prj_package.get_data/csv?resultset=0&filename=Rpt2015"
 
 ***
 
