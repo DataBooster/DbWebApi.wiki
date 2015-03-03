@@ -2,12 +2,10 @@
 
 ### What is it?
 
-Access database (Oracle or SQL Server) package, stored procedure or function in this way:  
-** http://BaseUrl/fully_qualified_name_of_stored_procedure/mediatype  
-from any http clients.
-
-For examples,  
-* SQL Server:  
+Access database (Oracle or SQL Server) package, stored procedure or function in this way:
+* http://BaseUrl/fully_qualified_name_of_stored_procedure/mediatype  
+from any http clients. For examples,  
+* SQL Server:
 ** http://dbwebapi.dev.com/sqldev/TestDb.dbo.sp_GetData/json  
 ** http://dbwebapi.dev.com/sqldev/TestDb.dbo.sp_GetData/xml  
 ** http://dbwebapi.dev.com/sqldev/TestDb.dbo.sp_GetData/xlsx?filename=Rpt2015-03-03  
