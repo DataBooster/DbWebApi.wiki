@@ -293,6 +293,7 @@ The example project shows using an authorization filter [DbWebApiAuthorize] to r
 
 ## Clients
 #### .Net Client  
+[DbWebApi Client .Net Library](http://www.nuget.org/packages/DataBooster.DbWebApi.Client.Net) be used to simplify the client call.  
     Sample:  
 ``` CSharp
 using DataBooster.DbWebApi.Client;
