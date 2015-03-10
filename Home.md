@@ -184,6 +184,17 @@ The request JSON should like:
   "ReturnValue":0
 }
 ```
+If your database uses underscore_case naming convention, you can apply DeunderscorePropertyNamesContractResolver to write JSON property names with PascalCase or camelCase.
+``` CShare
+public static class WebApiConfig
+{
+    public static void Register(HttpConfiguration config)
+    {
+        ....
+        config.Formatters.JsonFormatter.SerializerSettings.ContractResolver = new DeunderscorePropertyNamesContractResolver();
+    }
+}
+```
 
 ##### application/xml, text/xml  
     Sample:
@@ -310,6 +321,7 @@ DbWebApiResponse data = client.ExecDbAsJson("test_schema.prj_package.foo",
 // You can either consume JObject[] (LINQ to JSON) directly or convert to your strong-type business class as below:
 IEnumerable<MyStrongTypeCls> strongTypeObjs = data.ResultSets[0].Select(j => j.ToObject<MyStrongTypeCls>());
 ```
+By default, the _ClientHelper.CreateClient_ uses Windows authentication for the convenience of intranet usage scenarios.
 
 #### JavaScript Client  
     Sample:
