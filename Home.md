@@ -340,11 +340,25 @@ You can use jQuery.ajax easily to call the Web API, or you can use [DbWebApi Cli
     ....
 </script>
 ```
-The second argument of $.postDb - inputJson can be either a JSON string or a plain object. If it's a plain object, it will be converted by JSON.stringify before sending to the server.  
-By default, the $.postDb sets the internal withCredentials property of the xhrFields object to true so it will pass the user credentials with cross-domain requests.
+The second argument of $.postDb - inputJson can be either a JSON string or a plain object. If it's a plain object, it will be converted by JSON.stringify before sending to the server. Below sample is equivalent to above sample.
+``` javascript
+    ....
+    var input = {
+        inDate: $.utcDate(2015,03,10)
+    };
+    $.postDb('http://dbwebapi.dev.com/oradev/test_schema.prj_package.foo',
+             input,
+             function (data) {
+                 ....
+             });
+    ....
+```
+By default, the $.postDb sets the withCredentials property of the internal xhrFields object to true so it will pass the user credentials with cross-domain requests.  
+For the moment, the Client JavaScript Library (prerelease version 1.0.2-alpha) was tested on IE9 only.
 
 ##### Cross-domain
-
+``` javascript
+```
 
 ## NuGet
 #### Server side
