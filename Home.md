@@ -196,8 +196,7 @@ public static class WebApiConfig
     }
 }
 ```
-  
-
+.  
 
 ##### application/xml, text/xml  
     Sample:
@@ -307,7 +306,7 @@ The example project shows using an authorization filter [DbWebApiAuthorize] to r
 
 ## Clients
 #### .Net Client  
-A [DbWebApi Client .Net Library](http://www.nuget.org/packages/DataBooster.DbWebApi.Client.Net) be used to simplify the client call. See following sample:
+[DbWebApi Client .Net Library](http://www.nuget.org/packages/DataBooster.DbWebApi.Client.Net) can be used to simplify the client call. See following sample:
 ``` CSharp
 using DataBooster.DbWebApi.Client;
 ```
