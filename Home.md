@@ -327,9 +327,16 @@ By default, the _ClientHelper.CreateClient_ uses Windows authentication for the 
 
 #### JavaScript Client  
     Sample:
-``` CSharp
-
-
+``` javascript
+<script type="text/javascript">
+    ....
+    $.postDb('http://dbwebapi.dev.com/oradev/test_schema.prj_package.foo',
+             '{"inDate":"2015-03-10T00:00:00.000Z"}',
+             function (data) {
+                 // Bind data.ResultSets[0] with some contorls,
+                 // or iterate through each JSON object in data.
+        });
+</script>
 ```
 
 ## NuGet
