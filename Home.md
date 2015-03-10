@@ -292,12 +292,18 @@ The example project shows using an authorization filter [DbWebApiAuthorize] to r
 ```
 
 ## Clients
-#### .Net Client
+#### .Net Client  
+    Sample:
 ``` CSharp
+
+
 ```
 
-#### JavaScript Client
+#### JavaScript Client  
+    Sample:
 ``` CSharp
+
+
 ```
 
 ## NuGet
