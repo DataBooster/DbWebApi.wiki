@@ -292,7 +292,7 @@ The example project shows using an authorization filter [DbWebApiAuthorize] to r
 ```
 
 ## NuGet
-###### Server side
+##### Server side
 There are 4 NuGet packages for 4 differenct versions of ADO.NET providers:
 - [DbWebApi for SQL Server](http://www.nuget.org/packages/DataBooster.DbWebApi.SqlServer)
 - [DbWebApi for Oracle (use ODP.NET Managed Driver)](http://www.nuget.org/packages/DataBooster.DbWebApi.Oracle.Managed)
@@ -301,7 +301,7 @@ There are 4 NuGet packages for 4 differenct versions of ADO.NET providers:
 
 For-Oracle versions always contain the support for SQL Server. To switch from Oracle to SQL Server, simply change the providerName and connectionString of connectionStrings "DataBooster.DbWebApi.MainConnection" in your web.config.  
 To switch above from one NuGet package to another NuGet Package, simply uninstall one and install another from NuGet Package Manager.
-###### Clients
+##### Clients
 - [DbWebApi Client .Net Library](http://www.nuget.org/packages/DataBooster.DbWebApi.Client.Net)
 - [DbWebApi Client JavaScript Library](http://www.nuget.org/packages/DataBooster.DbWebApi.Client.JS)
 
