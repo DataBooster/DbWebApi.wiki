@@ -326,6 +326,7 @@ IEnumerable<MyStrongTypeCls> strongTypeObjs = data.ResultSets[0].Select(j => j.T
 By default, the _ClientHelper.CreateClient_ uses Windows authentication for the convenience of intranet usage scenarios.
 
 #### JavaScript Client  
+You can use jQuery.ajax easily to call the Web API, or you can use [DbWebApi Client JavaScript Library](http://www.nuget.org/packages/DataBooster.DbWebApi.Client.JS) to reduce repetitive coding.  
     Sample:
 ``` javascript
 <script type="text/javascript">
@@ -336,6 +337,7 @@ By default, the _ClientHelper.CreateClient_ uses Windows authentication for the 
                  // Bind data.ResultSets[0] with some contorls,
                  // or iterate through each JSON object in data.
         });
+    ....
 </script>
 ```
 
