@@ -293,19 +293,20 @@ The example project shows using an authorization filter [DbWebApiAuthorize] to r
 
 ## Clients
 #### .Net Client  
-    Sample:
+    Sample:  
+using DataBooster.DbWebApi.Client;
 ``` CSharp
-    HttpClient client = ClientHelper.CreateClient("http://dbwebapi.dev.com/oradev/");
+HttpClient client = ClientHelper.CreateClient("http://dbwebapi.dev.com/oradev/");
 
-    // Synchronous call. If need asynchronous call, please use ExecDbAsJsonAsync(..) instead.
-    DbWebApiResponse data = client.ExecDbAsJson("test_schema.prj_package.foo",
-        new InputParameterDictionary(new {
-            inDate = new DateTime(2015, 3, 10)
-            //, ... other input parameters, if any.
-        }));
+// Synchronous call. If need asynchronous call, please use ExecDbAsJsonAsync(..) instead.
+DbWebApiResponse data = client.ExecDbAsJson("test_schema.prj_package.foo",
+    new InputParameterDictionary(new {
+        inDate = new DateTime(2015, 3, 10)
+        //, ... other input parameters, if any.
+    }));
 
-    // You can either consume JObject[] (LINQ to JSON) directly or convert to your strong-type business class as below:
-    IEnumerable<MyStrongTypeCls> strongTypeObjs = data.ResultSets[0].Select(j => j.ToObject<MyStrongTypeCls>());
+// You can either consume JObject[] (LINQ to JSON) directly or convert to your strong-type business class as below:
+IEnumerable<MyStrongTypeCls> strongTypeObjs = data.ResultSets[0].Select(j => j.ToObject<MyStrongTypeCls>());
 ```
 
 #### JavaScript Client  
