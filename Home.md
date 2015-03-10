@@ -294,7 +294,9 @@ The example project shows using an authorization filter [DbWebApiAuthorize] to r
 ## Clients
 #### .Net Client  
     Sample:  
+``` CSharp
 using DataBooster.DbWebApi.Client;
+```
 ``` CSharp
 HttpClient client = ClientHelper.CreateClient("http://dbwebapi.dev.com/oradev/");
 
