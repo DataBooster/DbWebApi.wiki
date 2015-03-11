@@ -85,8 +85,8 @@ AS  ...
 The request JSON should like:  
 ``` JSON
 {
-    inRuleDate: "2015-02-03T00:00:00Z",
-    inRuleId: 108
+    "inRuleDate": "2015-02-03T00:00:00Z",
+    "inRuleId": 108
 }
 ```
 ##### Accept Response MediaType:  
