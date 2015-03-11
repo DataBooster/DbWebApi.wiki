@@ -359,6 +359,7 @@ For the moment, the Client JavaScript Library (prerelease version 1.0.2-alpha) w
 ##### Cross-domain
 ``` javascript
 ```
+![](/DataBooster/DbWebApi/blob/master/Doc/Images/ie9-cors.png)
 
 ## NuGet
 #### Server side
