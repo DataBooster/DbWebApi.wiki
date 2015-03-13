@@ -292,10 +292,10 @@ public static class WebApiConfig
     }
 }
 ```
-You can also specify the output Property Naming Convention in Uri Query String of individual request:
-- NamingCase=N (or NamingCase=None)   -------- As it is in database 
-- NamingCase=P (or NamingCase=Pascal) -------- PascalCase
-- NamingCase=C (or NamingCase=Camel) -------- CamelCase
+You can also specify the output Property Naming Convention in Uri Query String of each individual request:
+- NamingCase=N (or None)   -------- As it is in database 
+- NamingCase=P (or Pascal) -------- PascalCase
+- NamingCase=C (or Camel) -------- CamelCase
 
 If you don't specify the NamingCase in later request, the global set before will back into effect.
 
