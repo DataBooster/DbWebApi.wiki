@@ -275,7 +275,7 @@ Notes:
 >CSV respone emerges as text stream pushing to the client, it just use very little memory in Web API server to push a few text lines as long as their CSV rows have been constructed, so on and so forth, until all complete. So the server's memory is not a limitation of how many records can be handled.
 
 ####  Property Naming Convention
-Database side may use a different naming convention other than .NET side or JavaScript side. For example, most Oracle works use underscores naming convention, like above output examples, from a .NET or JavaScript point of view, they could look really ugly. So DbWebApi provides 2 built-in naming convention resolvers:
+Database side may use a different naming convention other than .NET side or JavaScript side. For example, most Oracle works use underscores naming convention, like above output examples, from a .NET or JavaScript point of view, they could look really ugly. So DbWebApi provides 2+None built-in naming convention resolvers:
 - PropertyNamingConvention.None
 - PropertyNamingConvention.PascalCase
 - PropertyNamingConvention.CamelCase
@@ -293,7 +293,7 @@ public static class WebApiConfig
 }
 ```
 You can also specify the output Property Naming Convention in Uri Query String of each individual request:
-- NamingCase=N (or None)   -------- As it is in database 
+- NamingCase=N (or None)     -------- As it is in database 
 - NamingCase=P (or Pascal) -------- PascalCase
 - NamingCase=C (or Camel) -------- CamelCase
 
