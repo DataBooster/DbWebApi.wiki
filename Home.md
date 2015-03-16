@@ -355,6 +355,10 @@ All Exec... methods will use HTTP POST method by default. You can change the def
 You can use jQuery.ajax easily to call the Web API, or you can use [DbWebApi Client JavaScript Library](http://www.nuget.org/packages/DataBooster.DbWebApi.Client.JS) to reduce repetitive coding.  
     Sample:
 ``` javascript
+    <script src="Scripts/jquery-2.1.3.js" type="text/javascript"></script>
+    <script src="Scripts/dbwebapi_client-1.0.6-alpha.js" type="text/javascript"></script>
+```
+``` javascript
 <script type="text/javascript">
     ....
     $.postDb('http://dbwebapi.dev.com/oradev/test_schema.prj_package.foo',
