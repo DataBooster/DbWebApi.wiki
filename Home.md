@@ -295,9 +295,9 @@ public static class WebApiConfig
 }
 ```
 You can also specify the output Property Naming Convention in Uri Query String of each individual request:
-- NamingCase=N (or None)     -------- As it is in database 
+- NamingCase=N (or None) ---------- As it is in database 
 - NamingCase=P (or Pascal) -------- PascalCase
-- NamingCase=C (or Camel) -------- CamelCase
+- NamingCase=C (or Camel) --------- CamelCase
 
 If you don't specify the NamingCase in later request, the global set before will back into effect.
 
@@ -385,7 +385,7 @@ The second argument of $.postDb - inputJson can be either a JSON string or a pla
 ```
 By default, the $.postDb sets the withCredentials property of the internal xhrFields object to true so it will pass the user credentials with cross-domain requests.  
 As the name implies, $.postDb uses HTTP POST to send a request;  
-Alternatively, $.getDb can be used for HTTP GET if need be.
+Alternatively, $.getDb can be used for HTTP GET if need be. All input parameters are encapsulated into a special query string, and appended to the url for GET-requests.
 
 For the moment, the Client JavaScript Library (prerelease version 1.0.2-alpha) was tested on IE9 only.
 
