@@ -400,20 +400,38 @@ The second argument of $.postDb - inputJson can be either a JSON string or a pla
              });
     ....
 ```
+If there is no input parameter to pass to the server, please put **null** in the second argument.  
 By default, the $.postDb sets the withCredentials property of the internal xhrFields object to true so it will pass the user credentials with cross-domain requests.  
 As the name implies, $.postDb uses HTTP POST to send a request;  
 Alternatively, $.getDb can be used for HTTP GET if need be. All input parameters are encapsulated into a special query string, and appended to the url for GET-requests.
 
 For the moment, the Client JavaScript Library (prerelease version 1.0.2-alpha) was tested on IE9 only.
 
-##### Cross-domain
-###### JSONP  
-The server side supports JSONP since v1.2.4.
+##### Cross-domain  
+For intranet scenarios, browsers settings can be managed by your system administrator centralizedly. However, for internet scenarios, we can't just assume that end users will set their browsers to allow cross-domain calls.  
 
+###### JSONP for now (Added: v1.2.4) 
+JSONP is a practicable way _(although it is not that good)_ to solve the cross-domain access puzzle before CORS (Cross-Origin Resource Sharing) is supported by all popular browsers.  
+Below example is a JSONP approach of above example,
 ``` javascript
+    ....
+    var input = {
+        inDate: $.utcDate(2015,03,10)
+    };
+    $.jsonpDb('http://dbwebapi.dev.com/oradev/test_schema.prj_package.foo',
+             input,
+             function (data) {
+                 ....
+             });
+    ....
 ```
+The server side:
+``` CSharp
+    config.RegisterDbWebApi();
+```
+will include JSONP support by default. If you don't want to support JSONP, you can remove the JsonpMediaTypeFormatter from the config.Formatters collection after that.
 
-###### CORS
+###### CORS later
 ``` javascript
 ```
 ![](https://github.com/DataBooster/DbWebApi/blob/master/Doc/Images/ie9-cors.png)
