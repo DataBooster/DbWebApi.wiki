@@ -8,14 +8,14 @@ from any http client. For examples,
 
 **SQL Server**:
 * `http://dbwebapi.dev.com/sqldev/TestDb.dbo.sp_GetData/json`
-* `http://dbwebapi.dev.com/sqldev/TestDb.dbo.sp_GetData/jsonp?callback=jsFunction&jsonpState=100`
+* `http://dbwebapi.dev.com/sqldev/TestDb.dbo.sp_GetData/jsonp?callback=jsFunc1`
 * `http://dbwebapi.dev.com/sqldev/TestDb.dbo.sp_GetData/xml`
 * `http://dbwebapi.dev.com/sqldev/TestDb.dbo.sp_GetData/xlsx?filename=Rpt2015`
 * `http://dbwebapi.dev.com/sqldev/TestDb.dbo.sp_GetData/csv?resultset=0&filename=Rpt2015`
 
 **Oracle**:
 * `http://dbwebapi.dev.com/oradev/test_schema.prj_package.get_data/json`
-* `http://dbwebapi.dev.com/oradev/test_schema.prj_package.get_data/jsonp?callback=jsFunction&jsonpState=100`
+* `http://dbwebapi.dev.com/oradev/test_schema.prj_package.get_data/jsonp?callback=jsFunc1`
 * `http://dbwebapi.dev.com/oradev/test_schema.prj_package.get_data/xml`
 * `http://dbwebapi.dev.com/oradev/test_schema.prj_package.get_data/xlsx?filename=Rpt2015`
 * `http://dbwebapi.dev.com/oradev/test_schema.prj_package.get_data/csv?resultset=0&filename=Rpt2015`
@@ -105,16 +105,19 @@ The request JSON should like:
        (e.g. http://BaseUrl/YourDatabase.dbo.prj_GetRule/json)  
 
 2. JSONP  
-    QueryString contains **callback** parameter _(the name can be configured)_  
-    or  
+    QueryString must contain **callback** parameter _(the name can be configured)_  
+    and (  
     Specify in request header:  
     Accept: text/javascript  
+    or  
+    Accept: application/javascript  
     or  
     Accept: application/json-p  
     or specify in query string: ?format=jsonp  
        (e.g. http://BaseUrl/YourDatabase.dbo.prj_GetRule?format=jsonp)  
     or specify in UriPathExtension which depends on your url routing  
        (e.g. http://BaseUrl/YourDatabase.dbo.prj_GetRule/jsonp)  
+    )  
 
 3. XML  
     Specify in request header:  
