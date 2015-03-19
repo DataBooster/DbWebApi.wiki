@@ -163,7 +163,7 @@ Parameter names are case-insensitive.
     }
 ```
 
-#### Response internal structure
+#### Response data internal structure
 ``` CSharp
     public class StoredProcedureResponse
     {
