@@ -294,7 +294,7 @@ Notes:
 >CSV respone emerges as text stream pushing to the client, it just use very little memory in Web API server to push a few text lines as long as their CSV rows have been constructed, so on and so forth, until all complete. So the server's memory is not a limitation of how many records can be handled.
 
 ####  Property Naming Convention
-Database side may use a different naming convention other than .NET side or JavaScript side. For example, most Oracle works use underscores naming convention, like above output examples, from a .NET or JavaScript point of view, they could look really ugly. So DbWebApi provides 2+None built-in naming convention resolvers:
+Database side may use a different naming convention other than .NET side or JavaScript side. For example, most Oracle works use underscores naming convention, like above output examples, from a .NET or JavaScript point of view, they could look really ugly. So DbWebApi provides 2 _+ None_ built-in naming convention resolvers:
 - PropertyNamingConvention.None
 - PropertyNamingConvention.PascalCase
 - PropertyNamingConvention.CamelCase
@@ -400,7 +400,7 @@ The second argument of $.postDb - inputJson can be either a JSON string or a pla
              });
     ....
 ```
-If there is no input parameter to pass to the server, please put **null** in the second argument.  
+If there is no input parameter to pass to the server, please put _**null**_ in the second argument.  
 By default, the $.postDb sets the withCredentials property of the internal xhrFields object to true so it will pass the user credentials with cross-domain requests.  
 As the name implies, $.postDb uses HTTP POST to send a request;  
 Alternatively, $.getDb can be used for HTTP GET if need be. All input parameters are encapsulated into a special query string, and appended to the url for GET-requests.
@@ -434,7 +434,7 @@ will include JSONP support by default. If you don't want to support JSONP, you c
 
 
 ###### CORS later  
-Currently, the example server project in this repository supports_(untested)_ CORS in server side. However, IE's security setting _(Access data sources across domains)_ still disables CORS requests by default.
+Currently, the example server project in this repository supports _(untested)_ CORS in server side. However, IE's security setting _(Access data sources across domains)_ still disables CORS requests by default.
 ``` javascript
 ```
 
