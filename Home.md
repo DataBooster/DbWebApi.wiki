@@ -410,7 +410,7 @@ For the moment, the Client JavaScript Library (prerelease version 1.0.2-alpha) w
 ##### Cross-domain  
 For intranet scenarios, browsers settings can be managed by your system administrator centralizedly. However, for internet scenarios, we can't just assume that end users will set their browsers to allow cross-domain calls.  
 
-###### JSONP for now (Added: v1.2.4) 
+###### JSONP for now (Added: Server Lib v1.2.4, Client JS v1.0.8-alpha) 
 JSONP is a practicable way _(although it is not that good)_ to solve the cross-domain access puzzle before CORS (Cross-Origin Resource Sharing) is supported by all popular browsers.  
 Below example is a JSONP approach of above example,
 ``` javascript
