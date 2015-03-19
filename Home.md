@@ -408,6 +408,7 @@ Alternatively, $.getDb can be used for HTTP GET if need be. All input parameters
 For the moment, the Client JavaScript Library (prerelease version 1.0.8-alpha) was tested on IE9 only.
 
 ##### Cross-domain  
+![](https://github.com/DataBooster/DbWebApi/blob/master/Doc/Images/ie9-cors.png)
 For intranet scenarios, browsers settings can be managed by your system administrator centralizedly. However, for internet scenarios, we can't just assume that end users will set their browsers to allow cross-domain calls.  
 
 ###### JSONP for now (Added: Server Lib v1.2.4, Client JS v1.0.8-alpha) 
@@ -429,12 +430,13 @@ The server side:
 ``` CSharp
     config.RegisterDbWebApi();
 ```
-will include JSONP support by default. If you don't want to support JSONP, you can remove the JsonpMediaTypeFormatter from the config.Formatters collection after that.
+will include JSONP support by default. If you don't want to support JSONP, you can remove the JsonpMediaTypeFormatter from the config.Formatters collection after that.  
 
-###### CORS later
+
+###### CORS later  
+Currently, the example server project in this repository supports_(untested)_ CORS in server side. However, IE's security setting _(Access data sources across domains)_ still disables CORS requests by default.
 ``` javascript
 ```
-![](https://github.com/DataBooster/DbWebApi/blob/master/Doc/Images/ie9-cors.png)
 
 
 ## NuGet
