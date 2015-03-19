@@ -93,6 +93,8 @@ The request JSON should like:
     "inRuleId":108
 }
 ```
+Parameter names are case-insensitive.
+
 ##### Accept Response MediaType:  
 1. JSON (default)  
     Specify in request header:  
