@@ -350,6 +350,7 @@ Recording current username is a common auditing requirement. Since the Web API n
 Facing with concurrent requests from different clients in different business contexts. DbWebApi server opens a new database connection per request. All requests are using the same connection string. So the Connection Pool Tuning is very important to the performance of the whole responsiveness.
 
 * Load Balancing  
+As a completely generic web service, DbWebApi makes the distributed deployment much simpler, every nodes in the distributed environment are equivalent. It is easier to apply any of today's existing web server load balance techniques.
 
 * For front-end applications  
 
