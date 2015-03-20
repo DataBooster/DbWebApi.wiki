@@ -354,7 +354,7 @@ As a completely generic web service, DbWebApi makes the distributed deployment m
 
 * For front-end applications and systems integration  
 As a Web API, the target clients are still front-end applications mainly, plus some data formats transform for systems integration convenience.  
-The performance overhead of each extra wrapper of network service (wrap one web service on top of another web service, and another one ... fussily) is always very expensive. For efficient custom data services development, it is recommended to use [DataBooster Library - Extension to ADO.NET Data Provider](http://databooster.codeplex.com/) directly for high-performance database access.  
+The performance overhead of each extra wrapper of network service _(wrap one web service on top of another web service, and another one ... fussily)_ is always very expensive. For efficient custom data services development, it is recommended to use [DataBooster Library - Extension to ADO.NET Data Provider](http://databooster.codeplex.com/) directly for high-performance database access.  
   
 
 ## Clients
