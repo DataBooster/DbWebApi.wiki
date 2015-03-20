@@ -345,6 +345,14 @@ Recording current username is a common auditing requirement. Since the Web API n
 * Or in a centralized table, register that which stored procedures which parameter require current UserName input, so that in the Web API can know when it need to replace/add which input parameter.
 * etc.
 
+### Performance  
+* Connection Pool Tuning  
+
+* Load Balancing  
+
+* For front-end applications  
+
+
 ## Clients
 #### .Net Client  
 [DbWebApi Client .Net Library](http://www.nuget.org/packages/DataBooster.DbWebApi.Client.Net) can be used to simplify the client call. See following sample:
