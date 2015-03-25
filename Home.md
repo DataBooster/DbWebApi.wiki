@@ -2,7 +2,7 @@
 
 ### What is it?
 
-Access SQL Server or Oracle package, stored procedure or function through the generic Web API - DbWebApi: 
+Access SQL Server or Oracle package, stored procedure or function through the generic Web API - DbWebApi, like this: 
 `http://BaseUrl/fully_qualified_name_of_stored_procedure/mediatype`  
 from any http client, get the results as JSON, XML, CSV, Excel xlsx, or JSONP, and support Razor dynamic templating. For examples,
 
@@ -155,8 +155,20 @@ Parameter names are case-insensitive.
        (e.g. http://BaseUrl/YourDatabase.dbo.prj_GetRule/csv)  
     Notes: CSV response will only return the first (or one specified zero indexed result set in query string: ResultSet=i) result set if your stored procedure has multiple result sets. Since CSV content presents as an attachment, so you can specify a filename for convenience by query string: FileName=\[save_as\] (default: \[save_as\].csv).  
 
-6. Other MediaTypes  
-    To support other MediaType, you can create a new class that implements the interface **IFormatPlug**, and register it in your HttpConfiguration. Just like following CSV and xlsx did:
+6. Razor Templating    
+    Specify in request header:  
+    Accept: text/razor  
+    or  
+    Accept: application/razor  
+    or specify in query string: ?format=razor  
+       (e.g. http://BaseUrl/YourDatabase.dbo.prj_GetRule?format=razor)  
+    or specify in UriPathExtension which depends on your url routing  
+       (e.g. http://BaseUrl/YourDatabase.dbo.prj_GetRule/razor)  
+    Notes: To send a Razor request, the template text must be provided in a conventionalized parameter [RazorTemplate=] in either json body of post request or query string of get request, if the template text is a output parameter name of the stored procedure, the string content of that output parameter will be used as the actual template text. Two optional parameters: [RazorEncoding=Raw|Html] (default is Raw) and [RazorLanguage=CSharp|VisualBasic] (default is CSharp).   
+ 
+7. Other MediaTypes  
+    To support other MediaType:
+* Control in low level (DbDataReader and writeStream), you can create a new class that implements the interface **IFormatPlug**, and register it in your HttpConfiguration. Just like following CSV and xlsx did:
 ``` CSharp
     public static void RegisterDbWebApi(this HttpConfiguration config)
     {
@@ -164,6 +176,8 @@ Parameter names are case-insensitive.
         config.AddFormatPlug(new XlsxFormatPlug());
     }
 ```
+* Control in high level (start point: StoredProcedureResponse), you can create a new XyzMediaTypeFormatter class as [classical tutorial](http://www.asp.net/web-api/overview/formats-and-model-binding/media-formatters) shows.
+  
 
 #### Response data internal structure
 ``` CSharp
