@@ -2,23 +2,25 @@
 
 ### What is it?
 
-Access SQL Server or Oracle package, stored procedure or function in this way: 
+Access SQL Server or Oracle package, stored procedure or function through the generic Web API - DbWebApi: 
 `http://BaseUrl/fully_qualified_name_of_stored_procedure/mediatype`  
-from any http client. For examples,
+from any http client, get the results as JSON, XML, CSV, Excel xlsx, or JSONP, and support Razor dynamic templating. For examples,
 
 **SQL Server**:
-* `http://dbwebapi.dev.com/sqldev/TestDb.dbo.sp_GetData/json`
-* `http://dbwebapi.dev.com/sqldev/TestDb.dbo.sp_GetData/jsonp?callback=jsFunc1`
-* `http://dbwebapi.dev.com/sqldev/TestDb.dbo.sp_GetData/xml`
-* `http://dbwebapi.dev.com/sqldev/TestDb.dbo.sp_GetData/xlsx?filename=Rpt2015`
-* `http://dbwebapi.dev.com/sqldev/TestDb.dbo.sp_GetData/csv?resultset=0&filename=Rpt2015`
+* `http://dbwebapi.dev.com/sqldev/TestDb.dbo.your_sp/json`
+* `http://dbwebapi.dev.com/sqldev/TestDb.dbo.your_sp/jsonp?callback=jsFunc1`
+* `http://dbwebapi.dev.com/sqldev/TestDb.dbo.your_sp/xml`
+* `http://dbwebapi.dev.com/sqldev/TestDb.dbo.your_sp/xlsx?filename=Rpt2015`
+* `http://dbwebapi.dev.com/sqldev/TestDb.dbo.your_sp/csv?resultset=0&filename=Rpt2015`
+* `http://dbwebapi.dev.com/sqldev/TestDb.dbo.your_sp/razor?RazorTemplate=outTemplateSpParameter`
 
 **Oracle**:
-* `http://dbwebapi.dev.com/oradev/test_schema.prj_package.get_data/json`
-* `http://dbwebapi.dev.com/oradev/test_schema.prj_package.get_data/jsonp?callback=jsFunc1`
-* `http://dbwebapi.dev.com/oradev/test_schema.prj_package.get_data/xml`
-* `http://dbwebapi.dev.com/oradev/test_schema.prj_package.get_data/xlsx?filename=Rpt2015`
-* `http://dbwebapi.dev.com/oradev/test_schema.prj_package.get_data/csv?resultset=0&filename=Rpt2015`
+* `http://dbwebapi.dev.com/oradev/test_schema.prj_package.your_sp/json`
+* `http://dbwebapi.dev.com/oradev/test_schema.prj_package.your_sp/jsonp?callback=jsFunc1`
+* `http://dbwebapi.dev.com/oradev/test_schema.prj_package.your_sp/xml`
+* `http://dbwebapi.dev.com/oradev/test_schema.prj_package.your_sp/xlsx?filename=Rpt2015`
+* `http://dbwebapi.dev.com/oradev/test_schema.prj_package.your_sp/csv?resultset=0&filename=Rpt2015`
+* `http://dbwebapi.dev.com/sqldev/test_schema.prj_package.your_sp/razor?RazorTemplate=outTemplateSpParameter`
 
 ***
 
