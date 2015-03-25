@@ -167,7 +167,8 @@ Parameter names are case-insensitive.
     Notes: To send a Razor request, the template text must be provided in a conventionalized parameter {RazorTemplate=} in either json body of post request or query string of get request, if the template text is a output parameter name of the stored procedure, the string content of that output parameter will be used as the actual template text. Two optional parameters: {RazorEncoding=Raw|Html} (default is Raw) and {RazorLanguage=CSharp|VisualBasic} (default is CSharp).   
  
 7. Other MediaTypes  
-    To support other MediaType:
+    To support new MediaType, you can:
+
 * Control in low level (DbDataReader and writeStream), you can create a new class that implements the interface **IFormatPlug**, and register it in your HttpConfiguration. Just like following CSV and xlsx did:
 ``` CSharp
     public static void RegisterDbWebApi(this HttpConfiguration config)
