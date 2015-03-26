@@ -74,7 +74,7 @@ public static HttpResponseMessage ExecuteDbApi(this ApiController apiController,
 </connectionStrings>
 ```
 
-#### Client Request  
+#### HTTP Request  
 ##### Url:  
 As registered in your WebApiConfig Routes (e.g. http://BaseUrl/Your.StoredProcedure.FullyQualifiedName)  
 ##### Input Parameters:  
