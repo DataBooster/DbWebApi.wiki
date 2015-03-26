@@ -490,3 +490,4 @@ To switch above from one NuGet package to another NuGet Package, simply uninstal
 Please refer to example project - MyDbWebApi in https://github.com/DataBooster/DbWebApi/tree/master/Examples/MyDbWebApi
 
 The example project also requires Visual Studio 2010 or above with ASP.NET MVC 4 installed.
+Base on the example (MyDbWebApi.csproj), it's easy to customize your own DbWebApi server.
