@@ -30,7 +30,7 @@ In other words, DbWebApi provides an alternative way to implement your Web APIs 
 ### What are the benefits of DbWebApi?
 
 - The underlying tenet:  
-Less coding, less configuration, less deployment, less maintenance.
+Less coding, less configuration, less deployment, less maintenance.  
 The conciseness is down-to-earth for hands-on developers, the whole data web service is completely coding-free and configuration-free for accessing database stored procedures or functions. Don't need to explicitly specify any metadata about database objects (such as parameters type, size, direction... or columns attributes) by code or configuration, don't need to write any controller for handling new data models from database, don't need to write any method for calling new stored procedures or functions. No more dazzling _The Emperor's New Services(Clothes)_ to test, deploy or maintain.
 - In data-driven applications area, there are a large number of scenarios without substantial logic in data access web services, however they wasted a lot of our efforts on very boring data moving coding or configurations, we've had enough of it. Since now on, most of thus repetitive works can be dumped onto DbWebApi.
 - DbWebApi can coexist within your existing ASP.NET Web API, as a supplementary service to reduce new boring manual works for most common of application scenarios.
