@@ -396,6 +396,20 @@ DbWebApiResponse data = client.ExecAsJson("test_schema.prj_package.foo",
 // You can either consume JObject[] (LINQ to JSON) directly or cast to your strong-type business class as below:
 IEnumerable<MyStrongTypeCls> strongTypeObjs = data.ResultSets[0].Select(j => j.ToObject<MyStrongTypeCls>());
 ```
+If you just need the response content stream (E.g. CSV, Excel xlsx or generated text) to be stored as a file or transfer forward to somewhere else on the network, see below example, replacing ExecAsJson() by ExecRawAsync(), then [write the HTTP content to a stream](https://msdn.microsoft.com/en-us/library/hh138076.aspx) dicectly.
+``` CSharp
+....
+var task = client.ExecRawAsync("test_schema.prj_package.foo",
+    new InputParameterDictionary(new {
+        inDate = new DateTime(2015, 3, 16)
+        //, ... other input parameters, if any.
+    }));
+using (FileStream file = File.Create(...))
+{
+    task.Result.Content.CopyToAsync(file).Wait();
+}
+```
+
 By default, the DbWebApiClient uses Windows authentication for the convenience of intranet usage scenarios. Please see its constructor overrides for other options.
 
 All Exec... methods will use HTTP POST method by default. You can change the default behavior to HTTP GET if need be. (as the comment line in above example code)
