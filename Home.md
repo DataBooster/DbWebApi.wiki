@@ -503,7 +503,7 @@ To switch above from one NuGet package to another NuGet Package, simply uninstal
 
 Please refer to example project - MyDbWebApi in https://github.com/DataBooster/DbWebApi/tree/master/Examples/MyDbWebApi
 
-If you are only interested in having your trial server setup quickly, please download the server side samples from https://dbwebapi.codeplex.com/releases/view/612912 simplicity.
+If you are only interested in having your trial server setup quickly, please download the released server side samples from https://dbwebapi.codeplex.com/releases/view/612912 simplicity.
 
 The example project requires Visual Studio 2010 or above with ASP.NET MVC 4 installed.
 Base on the example, it's easy to customize your own DbWebApi server.
