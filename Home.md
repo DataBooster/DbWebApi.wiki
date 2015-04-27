@@ -484,6 +484,14 @@ Currently, the example server project in this repository supports _(untested)_ C
 ``` javascript
 ```
 
+#### PowerShell Client  
+In Windows PowerShell 3.0 or higher, Invoke-RestMethod cmdlet is readily available. See following sample:
+``` PowerShell
+$inpms = @{inDate = [DateTime]"2015-03-16"};
+
+$response = Invoke-RestMethod -UseDefaultCredentials -Method Post -Uri "http://dbwebapi.dev.com/oradev/test_schema.prj_package.foo" -Body (ConvertTo-Json $inpms) -ContentType "application/json"
+```
+
 
 ## NuGet
 #### Server side
