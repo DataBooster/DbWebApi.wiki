@@ -490,6 +490,12 @@ In Windows PowerShell 3.0 or higher, [Invoke-RestMethod](https://technet.microso
 $inpms = @{inDate = [DateTime]"2015-03-16"};
 $response = Invoke-RestMethod -UseDefaultCredentials -Method Post -Uri "http://dbwebapi.dev.com/oradev/test_schema.prj_package.foo" -Body (ConvertTo-Json $inpms) -ContentType "application/json"
 ```
+$response contains all the result data. In Powershell ISE, IntelliSense can show you all its member properties. If you want to save the response stream (such as CSV or Excel xlsx) into a specified output file, Please just use -OutFile parameter,
+``` PowerShell
+Invoke-RestMethod -UseDefaultCredentials -Method Post -Uri "http://dbwebapi.dev.com/oradev/test_schema.prj_package.foo" -Body (ConvertTo-Json $inpms) -ContentType "application/json" -OutFile "\\somewhere\somepath\filename.ext"
+```
+
+PowerShell is true powerful to do more solid work with less coding, especially for back office system-integration applications, Heterogeneous techniques across different systems can be leveraged by PowerShell's interoperability with consistent pipeline mechanism.
 
 
 ## NuGet
