@@ -337,7 +337,7 @@ You can also specify the output Property Naming Convention in Uri Query String o
 - NamingCase=C (or Camel) -------- CamelCase
 
 If you don't specify the NamingCase in later request, the global set before will back into effect.  
-Notes: The automatic naming conversion only applies to result sets' column-names. Input and output parameters remain the same as they are in database.
+Notes: The automatic naming conversion only applies to result sets' column-names. Input and output parameters remain the same as they are in database.  
 
 
 ### Exceptions
@@ -502,8 +502,8 @@ PowerShell is true powerful to do more solid work with less coding. Especially f
 ```
 
 ### Limitations  
-* Only basic data types in database are supported -- can be mapped to .NET Framework simple data types which implement the IConvertible interface.
-* Database User-Defined Types, Table-Valued Parameters (SQL Server 2008), Oracle composite data types (such as Collection Types, Associative Arrays, Varrays, Nested Tables) are currently not supported in any result set columns nor sp parameters.  
+* Only basic database data types are supported -- can be mapped to .NET Framework simple data types which implement the IConvertible interface.
+* Database User-Defined Types, Table-Valued Parameters (SQL Server 2008), Oracle composite data types (such as Collection Types, Associative Arrays, Varrays, Nested Tables) are currently not supported in any result set columns nor in sp parameters.  
 
 
 ## NuGet
