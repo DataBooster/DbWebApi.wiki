@@ -502,8 +502,8 @@ PowerShell is true powerful to do more solid work with less coding. Especially f
 ```
 
 ### Limitations  
-* Only basic database data types are supported -- can be mapped to .NET Framework simple data types which implement the IConvertible interface.
-* Database User-Defined Types, Table-Valued Parameters (SQL Server 2008), Oracle composite data types (such as Collection Types, Associative Arrays, Varrays, Nested Tables) are currently not supported in result set columns nor in sp parameters.  
+* Only basic database data types are supported -- can be mapped to .NET Framework simple data types which implement the [IConvertible](https://msdn.microsoft.com/en-us/library/system.iconvertible.aspx) interface.
+* Database User-Defined Types, Table-Valued Parameters (SQL Server 2008), Oracle composite data types (such as Collection Types, Associative Arrays, Varrays, Nested Tables, etc.) are currently not supported in result set columns nor in sp parameters.  
 
 
 
