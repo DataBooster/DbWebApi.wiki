@@ -77,7 +77,8 @@ public static HttpResponseMessage ExecuteDbApi(this ApiController apiController,
 #### HTTP Request  
 ##### Url:  
 As registered in your WebApiConfig Routes (e.g. http://BaseUrl/Your.StoredProcedure.FullyQualifiedName)  
-##### Input Parameters:  
+##### Input Parameters
+###### Simple Parameters  
 Only required input-parameters of the stored procedure/function need to be specified in your request body as JSON format (Content-Type: application/json). Don't put parameter prefix ('@' or ':') in the JSON body.  
 For example, a SQL Server Stored Procedure:  
 ``` SQL
@@ -96,6 +97,25 @@ The request JSON should like:
 }
 ```
 Parameter names are case-insensitive.
+
+###### [PL/SQL Associative Array Parameters](http://docs.oracle.com/cd/E51173_01/win.122/e17732/featOraCommand.htm#BABBDHBB) (Oracle):  
+In Oracle database, you can use PL/SQL Associative Array Parameters (Bulk Binds) to reduce loop Overhead for performance sake (avoid too many context switches between the PL/SQL and SQL engines). For example, in database side:
+``` SQL
+TYPE NUMBER_ARRAY IS TABLE OF NUMBER INDEX BY PLS_INTEGER;
+
+PROCEDURE WRITE_BULK_DATA
+(
+    inGroupID       PLS_INTEGER,
+    inItemValues    NUMBER_ARRAY,
+    RC1             OUT SYS_REFCURSOR
+);
+
+```
+
+
+###### [Table-Valued Parameters](https://msdn.microsoft.com/en-us/library/bb675163.aspx) (SQL Server 2008+):
+
+
 
 ##### Accept Response MediaType:  
 1. JSON (default)  
