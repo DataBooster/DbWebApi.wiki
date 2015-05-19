@@ -120,14 +120,53 @@ The request JSON should like:
                         1,
                         0.618,
                         1001,
-                        -3.14,
-                        `...`
+                        -3.1415926585
                     ]
 }
 ```
 
-* [Table-Valued Parameters](https://msdn.microsoft.com/en-us/library/bb675163.aspx) (SQL Server 2008+):
+* [Table-Valued Parameters](https://msdn.microsoft.com/en-us/library/bb675163.aspx) (SQL Server 2008+):  
+In SQL Server 2008 or later, Table-Valued Parameter provides an equifinality of Associative Array Bulk Binds, but the implementation styles have different looks. For example, in SQL Server database side:
+``` SQL
+CREATE TYPE dbo.CategoryTableType AS TABLE
+    ( CategoryID int, Weight float(6), CategoryName nvarchar(50) )
 
+CREATE PROCEDURE usp_UpdateCategories 
+    (@inGroupID int, @inTvpCategories dbo.CategoryTableType READONLY)
+```
+The request JSON should like:  
+``` JSON
+{
+    "inGroupID": 108,
+    "inTvpCategories": [
+                           {
+                               "CategoryID": 1,
+                               "Weight": 0.15,
+                               "CategoryName": "Peach Blossom"
+                           },
+                           {
+                               "CategoryID": 2,
+                               "Weight": 0.38,
+                               "CategoryName": "Peony"
+                           },
+                           {
+                               "CategoryID": 3,
+                               "Weight": 0.26,
+                               "CategoryName": "Tulip"
+                           },
+                           {
+                               "CategoryID": 4,
+                               "Weight": 0.06,
+                               "CategoryName": "Cymbidium Orchis"
+                           },
+                           {
+                               "CategoryID": 5,
+                               "Weight": 0.18,
+                               "CategoryName": "Water Lily"
+                           }
+                       ]
+}
+```
 
 
 ##### Accept Response MediaType:  
