@@ -78,7 +78,7 @@ public static HttpResponseMessage ExecuteDbApi(this ApiController apiController,
 ##### Url:  
 As registered in your WebApiConfig Routes (e.g. http://BaseUrl/Your.StoredProcedure.FullyQualifiedName)  
 ##### Input Parameters
-###### Simple Parameters  
+* Simple Parameters  
 Only required input-parameters of the stored procedure/function need to be specified in your request body as JSON format (Content-Type: application/json). Don't put parameter prefix ('@' or ':') in the JSON body.  
 For example, a SQL Server Stored Procedure:  
 ``` SQL
@@ -98,7 +98,7 @@ The request JSON should like:
 ```
 Parameter names are case-insensitive.
 
-###### [PL/SQL Associative Array Parameters](http://docs.oracle.com/cd/E51173_01/win.122/e17732/featOraCommand.htm#BABBDHBB) (Oracle):  
+* [PL/SQL Associative Array Parameters](http://docs.oracle.com/cd/E51173_01/win.122/e17732/featOraCommand.htm#BABBDHBB) (Oracle):  
 In Oracle database, you can use PL/SQL Associative Array Parameters (Bulk Binds) to reduce loop Overhead for performance sake (avoid too many context switches between the PL/SQL and SQL engines). For example, in database side:
 ``` SQL
 TYPE NUMBER_ARRAY IS TABLE OF NUMBER INDEX BY PLS_INTEGER;
@@ -111,9 +111,22 @@ PROCEDURE WRITE_BULK_DATA
 );
 
 ```
+The request JSON should like:  
+``` JSON
+{
+    "inGroupID": 108,
+    "inItemValues": [
+                        0,
+                        1,
+                        0.618,
+                        1001,
+                        -3.14,
+                        ...
+                    ]
+}
+```
 
-
-###### [Table-Valued Parameters](https://msdn.microsoft.com/en-us/library/bb675163.aspx) (SQL Server 2008+):
+* [Table-Valued Parameters](https://msdn.microsoft.com/en-us/library/bb675163.aspx) (SQL Server 2008+):
 
 
 
@@ -523,7 +536,8 @@ PowerShell is true powerful to do more solid work with less coding. Especially f
 
 ### Restrictions  
 * Only basic database data types are supported -- can be mapped to .NET Framework simple data types which implement the [IConvertible](https://msdn.microsoft.com/en-us/library/system.iconvertible.aspx) interface.
-* Database User-Defined Types, [Table-Valued Parameters (SQL Server 2008)](https://msdn.microsoft.com/en-us/library/bb675163.aspx), Oracle composite data types (such as Collection Types, [Associative Arrays](http://docs.oracle.com/cd/E51173_01/win.122/e17732/featOraCommand.htm#BABBDHBB), Varrays, Nested Tables, etc.) are currently not supported in result set columns nor in sp parameters.  
+* Database User-Defined Types, Oracle composite data types (such as Collection Types, Varrays, Nested Tables, etc.) are currently not supported in result set columns nor in sp/func parameters.  
+[Table-Valued Parameters (SQL Server 2008)](https://msdn.microsoft.com/en-us/library/bb675163.aspx) and [PL/SQL Associative Array Parameters](http://docs.oracle.com/cd/E51173_01/win.122/e17732/featOraCommand.htm#BABBDHBB) are supported only in sp/func input parameters.    
 * All database procedure-names, function-names, column-names and parameter-names are regarded as case-insensitive.
 * [Oracle stored procedure or function overloading](https://docs.oracle.com/database/121/LNPLS/subprograms.htm#i12352) is not supported.
 
