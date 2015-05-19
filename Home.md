@@ -126,7 +126,7 @@ The request JSON should like:
 ```
 
 * [Table-Valued Parameters](https://msdn.microsoft.com/en-us/library/bb675163.aspx) (SQL Server 2008+):  
-In SQL Server 2008 or later, Table-Valued Parameter provides an equifinality of Associative Array Bulk Binds, but the implementation styles have different looks. For example, in SQL Server database side:
+In SQL Server 2008 or later, [Table-Valued Parameter](https://msdn.microsoft.com/en-us/library/bb510489.aspx) provides an equifinality of Associative Array Bulk Binds, but the implementation styles have different looks. For example, in SQL Server database side:
 ``` SQL
 CREATE TYPE dbo.CategoryTableType AS TABLE
     ( CategoryID int, Weight float(6), CategoryName nvarchar(50) )
@@ -167,6 +167,9 @@ The request JSON should like:
                        ]
 }
 ```
+Tips:  
+Inside the Table-Valued Parameter, SQL Server actually behave bind-by-position instead of bind-by-name.
+
 
 
 ##### Accept Response MediaType:  
