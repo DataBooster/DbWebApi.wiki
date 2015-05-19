@@ -121,7 +121,7 @@ The request JSON should like:
                         0.618,
                         1001,
                         -3.14,
-                        ...
+                        `...`
                     ]
 }
 ```
