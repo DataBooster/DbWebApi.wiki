@@ -84,6 +84,7 @@ public static HttpResponseMessage BulkExecuteDbApi<T>(this ApiController apiCont
 // listOfParameters:
 //             Specifies a collection of required parameter dictionary for every call in the bulk execution
 ```
+The sample [WebApiConfig.cs](https://github.com/DataBooster/DbWebApi/blob/master/Examples/MyDbWebApi/App_Start/WebApiConfig.cs) demonstrates the Web API routing for these two actions.
 
 #### Web.config  
 "DataBooster.DbWebApi.MainConnection" is the only one configuration item needs to be customized:
