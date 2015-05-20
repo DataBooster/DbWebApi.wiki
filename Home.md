@@ -37,28 +37,36 @@ The conciseness of using DbWebApi is down-to-earth for hands-on developers, to a
 
 ## Usage
 
-#### ApiController:
+#### ApiController:  
+Please reference the sample [DbWebApiController.cs](https://github.com/DataBooster/DbWebApi/blob/master/Examples/MyDbWebApi/Controllers/DbWebApiController.cs):
 ``` CSharp
 using System.Net.Http;
 using System.Web.Http;
 using System.Collections.Generic;
 using DataBooster.DbWebApi;
 
-namespace SampleDbWebApi.Controllers
+namespace MyDbWebApi.Controllers
 {
+    [DbWebApiAuthorize]
     public class DbWebApiController : ApiController
     {
-        [DbWebApiAuthorize]
         [AcceptVerbs("GET", "POST", "PUT", "DELETE", "OPTIONS")]
         public HttpResponseMessage Execute(string sp, Dictionary<string, object> parameters)
         {
             return this.ExecuteDbApi(sp, Request.GatherInputParameters(parameters));
         }
+
+        [AcceptVerbs("POST", "PUT")]
+        public HttpResponseMessage BulkExecute(string sp, List<Dictionary<string, object>> listOfParametersDict)
+        {
+            Request.BulkGatherInputParameters(listOfParametersDict);
+            return this.BulkExecuteDbApi(sp, listOfParametersDict);
+        }
     }
 }
 ```
-That's it!  
-ExecuteDbApi is the extension method to ApiController.
+That's all!  
+ExecuteDbApi and BulkExecute are the extension methods to ApiController.
 ``` CSharp
 public static HttpResponseMessage ExecuteDbApi(this ApiController apiController,
                                                string sp, IDictionary<string, object> parameters)
