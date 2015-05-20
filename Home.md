@@ -220,8 +220,8 @@ Unlike outer parameters bind-by-name (as above exampled "inGroupID" and "inTvpCa
                        ]
 }
 ```
-*According to this, you can control the order of properties in JSON Serialization by this sort of lazy way. *   
-.  
+*According to this, you can control the order of properties in JSON Serialization by this sort of lazy way.*   
+.
 
 ##### Accept Response MediaType:  
 1. JSON (default)  
