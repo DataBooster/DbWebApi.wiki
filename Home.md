@@ -87,7 +87,7 @@ public static HttpResponseMessage BulkExecuteDbApi<T>(this ApiController apiCont
 The sample [WebApiConfig.cs](https://github.com/DataBooster/DbWebApi/blob/master/Examples/MyDbWebApi/App_Start/WebApiConfig.cs) demonstrates the Web API routing for these two actions.
 
 #### Web.config  
-"DataBooster.DbWebApi.MainConnection" is the only one configuration item needs to be customized:
+"<u>DataBooster.DbWebApi.MainConnection</u>" is the only one configuration item needs to be customized:
 ``` Xml
 <connectionStrings>
   <add name="DataBooster.DbWebApi.MainConnection" providerName="System.Data.SqlClient" connectionString="Data Source=.\SQLEXPRESS;Initial Catalog=SAMPLEDB;Integrated Security=SSPI" />
