@@ -187,7 +187,7 @@ The request JSON should like:
 }
 ```
 *Tips:  
-Unlike outer parameters bind-by-name *(as above exampled "inGroupID" and "inTvpCategories")*, Inside of the Table-Valued Parameter SQL Server actually behaves bind-by-position. No matter what you name those internal columns *(as above exampled "CategoryID", "Weight", "CategoryName")*, it made no difference to SQL Server. Below JSON input would get the same results as above.*
+Unlike outer parameters bind-by-name (as above exampled "inGroupID" and "inTvpCategories"), Inside of the Table-Valued Parameter SQL Server actually behaves bind-by-position. No matter what you name those internal columns (as above exampled "CategoryID", "Weight", "CategoryName"), it made no difference to SQL Server. Below JSON input would get the same results as above.*
 ``` JSON
 {
     "inGroupID": 108,
