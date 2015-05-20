@@ -67,6 +67,8 @@ namespace MyDbWebApi.Controllers
 ```
 That's all! ExecuteDbApi and BulkExecute are the extension methods to ApiController.
 ``` CSharp
+// Execute a DbApi with a input parameters' dictionary
+// ExecuteDbApi built-in supports JSON, JSONP, XML, Excel xlsx, CSV and Razor Templating responses.
 public static HttpResponseMessage ExecuteDbApi(this ApiController apiController,
                                                string sp, IDictionary<string, object> parameters)
 // sp:         Specifies the fully qualified name of database stored procedure or function
@@ -257,7 +259,7 @@ According to this, you can control the order of properties in JSON Serialization
     or specify in UriPathExtension which depends on your url routing  
        (e.g. http://BaseUrl/YourDatabase.dbo.prj_GetRule/xml)  
 
-4. xlsx (Excel 2007/2010)  
+4. xlsx (Excel 2007 and later)  
     Specify in request header:  
     Accept: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet  
     or  
@@ -270,7 +272,7 @@ According to this, you can control the order of properties in JSON Serialization
        (e.g. http://BaseUrl/YourDatabase.dbo.prj_GetRule/xlsx)  
     Notes: Since xlsx content presents as an attachment, so you can specify a filename for convenience by query string: FileName=\[save_as\] (default: \[save_as\].xlsx).  
 
-5. CSV
+5. CSV  
     Specify in request header:  
     Accept: text/csv  
     or specify in query string: ?format=csv  
