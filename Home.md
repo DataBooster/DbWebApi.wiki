@@ -65,13 +65,22 @@ namespace MyDbWebApi.Controllers
     }
 }
 ```
-That's all!  
-ExecuteDbApi and BulkExecute are the extension methods to ApiController.
+That's all! ExecuteDbApi and BulkExecute are the extension methods to ApiController.
 ``` CSharp
 public static HttpResponseMessage ExecuteDbApi(this ApiController apiController,
                                                string sp, IDictionary<string, object> parameters)
 // sp:         Specifies the fully qualified name of database stored procedure or function
 // parameters: Specifies required input-parameters as name-value pairs
+```
+``` CSharp
+// Bulk execute a DbApi with a IList<IDictionary<string, object>> (a collection of input parameters collection)
+// Notes: BulkExecuteDbApi only supports JSON, JSONP and XML MediaType responses.
+public static HttpResponseMessage BulkExecuteDbApi<T>(this ApiController apiController,
+                                               string sp, IList<T> listOfParameters)
+                                               where T : IDictionary<string, object>
+// sp:         Specifies the fully qualified name of database stored procedure or function
+// listOfParameters:
+//             Specifies a collection of required parameter dictionary for every call in the bulk execution
 ```
 
 #### Web.config  
