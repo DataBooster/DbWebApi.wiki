@@ -118,7 +118,7 @@ The request JSON should like:
 Parameter names are case-insensitive.
 
 * [PL/SQL Associative Array Parameters](http://docs.oracle.com/cd/E51173_01/win.122/e17732/featOraCommand.htm#BABBDHBB) (Oracle):  
-In Oracle database, you can use PL/SQL Associative Array Parameters (Bulk Binds) to reduce loop Overhead for performance sake (avoid too many context switches between the PL/SQL and SQL engines). For example, in database side:
+In Oracle database, you can use PL/SQL Associative Array Parameters (Bulk Binds) to reduce loop overhead for performance sake (avoid too many context switches between the PL/SQL and SQL engines). For example, in database side:
 ``` SQL
 TYPE NUMBER_ARRAY IS TABLE OF NUMBER INDEX BY PLS_INTEGER;
 
@@ -145,7 +145,7 @@ The request JSON should like:
 ```
 
 * [Table-Valued Parameters](https://msdn.microsoft.com/en-us/library/bb675163.aspx) (SQL Server 2008+):  
-In SQL Server 2008 or later, [Table-Valued Parameter](https://msdn.microsoft.com/en-us/library/bb510489.aspx) provides an equifinality of Associative Array Bulk Binds, but the implementation styles have different looks. For example, in SQL Server database side:
+In SQL Server 2008 or later, [Table-Valued Parameter](https://msdn.microsoft.com/en-us/library/bb510489.aspx) provides an equifinality of Associative Array Bulk Binds, but the implementation styles have different looks. For example, in database side:
 ``` SQL
 CREATE TYPE dbo.CategoryTableType AS TABLE
     ( CategoryID int, Weight float(6), CategoryName nvarchar(50) )
@@ -186,8 +186,8 @@ The request JSON should like:
                        ]
 }
 ```
-Tips:  
-Unlike outer parameters bind-by-name *(as above exampled "inGroupID" and "inTvpCategories")*, Inside of the Table-Valued Parameter SQL Server actually behaves bind-by-position. No matter what you name those internal columns *(as above exampled "CategoryID", "Weight", "CategoryName")*, it made no difference to SQL Server. Below JSON input would get the same results as above.
+*Tips:  
+Unlike outer parameters bind-by-name *(as above exampled "inGroupID" and "inTvpCategories")*, Inside of the Table-Valued Parameter SQL Server actually behaves bind-by-position. No matter what you name those internal columns *(as above exampled "CategoryID", "Weight", "CategoryName")*, it made no difference to SQL Server. Below JSON input would get the same results as above.*
 ``` JSON
 {
     "inGroupID": 108,
@@ -220,8 +220,8 @@ Unlike outer parameters bind-by-name *(as above exampled "inGroupID" and "inTvpC
                        ]
 }
 ```
-According to this, you can control the order of properties in JSON Serialization by this sort of lazy way.  
-
+According to this, you can control the order of properties in JSON Serialization by this sort of lazy way.    
+  
 
 ##### Accept Response MediaType:  
 1. JSON (default)  
