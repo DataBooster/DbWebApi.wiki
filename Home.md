@@ -168,8 +168,40 @@ The request JSON should like:
 }
 ```
 Tips:  
-Inside the Table-Valued Parameter, SQL Server actually behave bind-by-position instead of bind-by-name.
-
+Unlike outer parameters bind-by-name *(as above exampled "inGroupID" and "inTvpCategories")*, Inside of the Table-Valued Parameter SQL Server actually behaves bind-by-position. No matter what you name those internal columns *(as above exampled "CategoryID", "Weight", "CategoryName")*, it made no difference to SQL Server. Below JSON input would get the same results as above.
+``` JSON
+{
+    "inGroupID": 108,
+    "inTvpCategories": [
+                           {
+                               "C01": 1,
+                               "C02": 0.15,
+                               "C03": "Peach Blossom"
+                           },
+                           {
+                               "C01": 2,
+                               "C02": 0.38,
+                               "C03": "Peony"
+                           },
+                           {
+                               "C01": 3,
+                               "C02": 0.26,
+                               "C03": "Tulip"
+                           },
+                           {
+                               "C01": 4,
+                               "C02": 0.06,
+                               "C03": "Cymbidium Orchis"
+                           },
+                           {
+                               "C01": 5,
+                               "C02": 0.18,
+                               "C03": "Water Lily"
+                           }
+                       ]
+}
+```
+According to this, you can control the order of properties in JSON Serialization by this sort of lazy way.  
 
 
 ##### Accept Response MediaType:  
