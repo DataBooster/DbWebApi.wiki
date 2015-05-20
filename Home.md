@@ -319,7 +319,7 @@ If you don't have any item in the inTvpCategories, but you still want to execute
 ``` CSharp
     public class StoredProcedureResponse
     {
-        public List<List<BindableDynamicObject>> ResultSets { get; set; }
+        public IList<IList<BindableDynamicObject>> ResultSets { get; set; }
         public BindableDynamicObject OutputParameters { get; set; }
         public object ReturnValue { get; set; }
     }
