@@ -65,7 +65,7 @@ namespace MyDbWebApi.Controllers
     }
 }
 ```
-That's all! ExecuteDbApi and BulkExecuteDbApi are the extension methods to ApiController.
+That's all, ExecuteDbApi and BulkExecuteDbApi are extension methods to ApiController.
 ``` CSharp
 // Execute a DbApi with a input parameters' dictionary
 // ExecuteDbApi built-in supports JSON, JSONP, XML, Excel xlsx, CSV and Razor Templating responses.
@@ -510,7 +510,8 @@ As a Web API, the target clients are still front-end applications mainly, plus s
 The performance overhead of each extra wrapper of network service _(wrap one web service on top of another web service, and another one ... fussily)_ is always very expensive. For efficient custom data services development, it is recommended to use [DataBooster Library - Extension to ADO.NET Data Provider](http://databooster.codeplex.com/) directly for high-performance database access.  
   
 #### Bulk Manipulation  
-* The BulkExecuteDbApi extension 
+* The BulkExecuteDbApi extension is not a completely thorough bulk operation. It does performs the real bulk operation only between HTTP client and Web API server, it still performs a big loop calls to database from the Web API server. But it provides a convenient wrapper around every single call, and it is independent on specific database (Oracle or SQL Server).
+* 
 
 ## Clients
 #### .Net Client  
