@@ -65,7 +65,9 @@ namespace MyDbWebApi.Controllers
     }
 }
 ```
-That's all, ExecuteDbApi and BulkExecuteDbApi are extension methods to ApiController.
+That's all, ExecuteDbApi and BulkExecuteDbApi are extension methods to ApiController.  
+Detail in [DbWebApiController.cs](https://github.com/DataBooster/DbWebApi/blob/master/Examples/MyDbWebApi/Controllers/DbWebApiController.cs), you can also see another using approach that combines ExecuteDbApi and BulkExecuteDbApi as a DynExecute which auto-detect a post request body, invoking BulkExecute if sets of input parameters are wrapped in an arrray; or invoking Execute if input parameters are wrapped in a single dictionary.  
+
 ``` CSharp
 // Execute a DbApi with a input parameters' dictionary
 // ExecuteDbApi built-in supports JSON, JSONP, XML, Excel xlsx, CSV and Razor Templating responses.
