@@ -120,6 +120,30 @@ The request JSON should look like:
 ```
 Parameter names are case-insensitive.
 
+* Array of Parameter Sets  
+To pass bulk of same structure data back to database, you can just wrap all sets of parameters into an array like:
+``` JSON
+[
+  {
+    "inRuleDate":"2015-02-03T00:00:00Z",
+    "inRuleId":108
+  },
+  {
+    "inRuleDate":"2015-02-04T00:00:00Z",
+    "inRuleId":109
+  },
+  {
+    "inRuleDate":"2015-02-05T00:00:00Z",
+    "inRuleId":110
+  },
+  {
+    "inRuleDate":"2015-02-06T00:00:00Z",
+    "inRuleId":111
+  }
+]
+```
+For above example, the Web API server side will iteratively invoking database stored procedure dbo.prj_GetRule 4 times and the response body will be an array that contains all the results of 4 times executions.
+
 * [PL/SQL Associative Array Parameters](http://docs.oracle.com/cd/E51173_01/win.122/e17732/featOraCommand.htm#BABBDHBB) (Oracle):  
 In Oracle database, you can use PL/SQL Associative Array Parameters (Bulk Binds) to reduce loop overhead for performance sake (avoid too many context switches between the PL/SQL and SQL engines). For example, in database side:
 ``` SQL
