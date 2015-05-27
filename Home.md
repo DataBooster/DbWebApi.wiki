@@ -565,8 +565,8 @@ DbWebApiResponse data = client.ExecAsJson("test_schema.prj_package.foo",
 IEnumerable<MyStrongTypeCls> strongTypeObjs = data.ResultSets[0].Select(j => j.ToObject<MyStrongTypeCls>());
 ```
 The second argument of ExecAsJson can be a dictionary that contains every parameters, or an anonymous type object each property indicate a parameter name-value.  
-If an array of input parameter sets is passed into the second argument of ExecAsJson, the return will be DbWebApiResponse[].  
-`
+If an array of input parameter sets is passed into the second argument of ExecAsJson, the return will be a DbWebApiResponse[].  
+`  
 If you just need the response content stream (E.g. CSV, Excel xlsx or generated text) to be stored as a file or transfer forward to somewhere else on the network, see below example, replacing ExecAsJson() by ExecRawAsync(), then [write the HTTP content to a stream](https://msdn.microsoft.com/en-us/library/hh138076.aspx) dicectly.
 ``` CSharp
 ....
@@ -618,6 +618,7 @@ The second argument of $.postDb - inputJson can be either a JSON string or a pla
     ....
 ```
 If there is no input parameter to pass to the server, please put _**null**_ in the second argument.  
+If an array of input parameter sets is passed into the second argument, the return will be an array.  
 By default, the $.postDb sets the withCredentials property of the internal xhrFields object to true so it will pass the user credentials with cross-domain requests.  
 As the name implies, $.postDb uses HTTP POST to send a request;  
 Alternatively, $.getDb can be used for HTTP GET if need be. All input parameters are encapsulated into a special query string, and appended to the url for GET-requests.
@@ -643,6 +644,7 @@ Below example is a JSONP approach of above example,
              });
     ....
 ```
+Notes: since JSONP sends request by HTTP GET method, BulkExecute can not be used by JSONP.  
 The server side:
 ``` CSharp
     config.RegisterDbWebApi();
