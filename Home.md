@@ -78,7 +78,7 @@ public static HttpResponseMessage ExecuteDbApi(this ApiController apiController,
 ```
 ``` CSharp
 // Bulk execute a DbApi with a IList<IDictionary<string, object>> (a collection of input parameters collection)
-// Notes: BulkExecuteDbApi only supports JSON, JSONP and XML MediaType responses.
+// Notes: BulkExecuteDbApi only supports JSON and XML MediaType responses.
 public static HttpResponseMessage BulkExecuteDbApi<T>(this ApiController apiController,
                                                string sp, IList<T> listOfParameters)
                                                where T : IDictionary<string, object>
