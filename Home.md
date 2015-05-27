@@ -385,6 +385,7 @@ If you don't have any item in the "inTvpCategories", but you still want to execu
   "ReturnValue":0
 }
 ```
+For response to bulk execute request, each of such JSON object will be further encapsulated into an outer array.
 
 ##### application/xml, text/xml  
     Sample:
@@ -455,6 +456,7 @@ If you don't have any item in the "inTvpCategories", but you still want to execu
   <ReturnValue i:nil="true" />
 </ResponseRoot>
 ```
+For response to bulk execute request, each of such XML object will be further encapsulated into an outer array.
 
 ##### text/csv  
     Sample:
