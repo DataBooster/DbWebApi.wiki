@@ -684,7 +684,7 @@ By using PowerShell pipeline, if need, you can easily apply some data transforma
 Basically just further wrap the array of records into a single parameter, like the second line in following example:
 ``` PowerShell
 $impData = Import-Csv -Path "D:\Test\bulk-100s.csv";
-$inpms = @{tvpParam = $impData };
+$inpms = @{ tvpParam = $impData };
 Invoke-RestMethod -UseDefaultCredentials -method Post -Uri "http://dbwebapi.test.net/sqldev/dbo.pck_bulk_write" -Body (ConvertTo-Json $inpms) -ContentType "application/json";
 ```
   *Note that dbo.pck_bulk_write stored procedure is different from single row operation.*
