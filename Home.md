@@ -687,6 +687,7 @@ $impData = Import-Csv -Path "D:\Test\bulk-100s.csv";
 $inpms = @{tvpParam = $impData };
 Invoke-RestMethod -UseDefaultCredentials -method Post -Uri "http://dbwebapi.test.net/sqldev/dbo.pck_bulk_write" -Body (ConvertTo-Json $inpms) -ContentType "application/json";
 ```
+Note that dbo.pck_bulk_write stored procedure is different from single row operation.
 
 - [PL/SQL Associative Array Parameters](http://docs.oracle.com/cd/A91202_01/901_doc/appdev.901/a89856/05_colls.htm#23723) (Oracle)  
 
