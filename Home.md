@@ -66,7 +66,7 @@ namespace MyDbWebApi.Controllers
 }
 ```
 That's all, ExecuteDbApi and BulkExecuteDbApi are extension methods to ApiController.  
-Detail in [DbWebApiController.cs](https://github.com/DataBooster/DbWebApi/blob/master/Examples/MyDbWebApi/Controllers/DbWebApiController.cs), you can also see another using approach that combines the Execute and BulkExecute as a DynExecute which auto-detect a post request body, invoking BulkExecute if sets of input parameters are wrapped in an arrray; or invoking Execute if input parameters are wrapped in a single dictionary.  
+Detail in [DbWebApiController.cs](https://github.com/DataBooster/DbWebApi/blob/master/Examples/MyDbWebApi/Controllers/DbWebApiController.cs), you can also see another using approach that combines the Execute and BulkExecute as a DynExecute which auto-detect a post request body, invoking BulkExecute if sets of input parameters are encapsulated in an arrray; or invoking Execute if input parameters are encapsulated in a single dictionary.  
 
 ``` CSharp
 // Execute a DbApi with a input parameters' dictionary
@@ -121,7 +121,7 @@ The request JSON should look like:
 Parameter names are case-insensitive.
 
 * Array of Parameter Sets  
-To pass bulk of same structure data back to database, you can just wrap all sets of parameters into an array like:
+To pass bulk of same structure data back to database, you can just encapsulate all sets of parameters into an array like:
 ``` JSON
 [
   {
@@ -672,7 +672,7 @@ Invoke-RestMethod -UseDefaultCredentials -Method Post -Uri "http://dbwebapi.dev.
 ```
 
 ##### Bulk Data Post Back
-- If you only have hundreds of records or less to post back to database, you can just wrap all records into an array, let the Web API server side implicitly perform the BulkExecute action. Following example shows how to load data from a local CSV file and post back into database:
+- If you only have hundreds of records or less to post back to database, you can just encapsulate all records into an array, let the Web API server side implicitly perform the BulkExecute action. Following example shows how to load data from a local CSV file and post back into database:
 ``` PowerShell
 $impData = Import-Csv -Path "D:\Test\bulk-100s.csv";
 Invoke-RestMethod -UseDefaultCredentials -method Post -Uri "http://dbwebapi.test.net/oradev/test_schema.prj_package.write_row" -Body (ConvertTo-Json $impData) -ContentType "application/json";
@@ -681,7 +681,12 @@ Straightforwardly, any CSV columns that match the names in input parameters will
 By using PowerShell pipeline, if need, you can easily apply some data transformations, to do such as: column-parameter mapping or simple calculating by [select cmdlet](https://technet.microsoft.com/en-us/library/hh849895.aspx), data filtering by [where cmdlet](https://technet.microsoft.com/en-us/library/hh849715.aspx), some simple aggregation by [group cmdlet](https://technet.microsoft.com/en-us/library/hh849907.aspx), and data sorting by [sort cmdlet](https://technet.microsoft.com/en-us/library/hh849912.aspx), ... etc.
 - If you have thousands of records or more to post back to database, taking advantage of Table-Valued Parameters (SQL Server 2008+) or PL/SQL Associative Array Parameters (Oracle) will give you significantly better performance.
     - [Table-Valued Parameters](https://msdn.microsoft.com/en-us/library/bb510489.aspx) (SQL Server 2008+)  
-
+Basically just further wrap the array of records into a single parameter, like following example:
+``` PowerShell
+$impData = Import-Csv -Path "D:\Test\bulk-100s.csv";
+$inpms = @{tvpParam = $impData };
+Invoke-RestMethod -UseDefaultCredentials -method Post -Uri "http://dbwebapi.test.net/sqldev/dbo.pck_bulk_write" -Body (ConvertTo-Json $inpms) -ContentType "application/json";
+```
 
     - [PL/SQL Associative Array Parameters](http://docs.oracle.com/cd/A91202_01/901_doc/appdev.901/a89856/05_colls.htm#23723) (Oracle)  
 
