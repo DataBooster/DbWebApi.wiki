@@ -692,7 +692,7 @@ Invoke-RestMethod -UseDefaultCredentials -method Post -Uri "http://dbwebapi.test
 Oracle uses another style,  each parameter must be separated as an array of simple data type. See following example,
 ``` PowerShell
 $impData = Import-Csv -Path "D:\Test\bulk-100s.csv";
-$inpms = @{inItemIds=[int[]]@(0)*$impData.Length; inItemNames=[string[]]@("")*$import.Length; inItemValues=[decimal[]]@(0)*$import.Length; inBatchComment="This is a test load."};
+$inpms = @{inItemIds=[int[]]@(0) * $impData.Length; inItemNames=[string[]]@("") * $import.Length; inItemValues=[decimal[]]@(0) * $import.Length; inBatchComment="This is a test load."};
 [int]$i = 0;
 foreach ($item in $impData) {
     $inpms.inItemIds[$i] = $item.ItemId;
