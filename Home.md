@@ -25,6 +25,14 @@ With DbWebApi you can access SQL Server or Oracle package stored procedure like
 ### Contents:
 - [Overview](#Overview)
 - [What are the benefits of DbWebApi?](#what-are-the-benefits-of-dbwebapi)
+- [Usage](#usage)
+    - [ApiController](#apicontroller)
+    - [Web.config](#webconfig)
+    - [HTTP Request](#http-request)
+        - [Url](#url)
+        - [Input Parameters](#input-parameters)
+        - [Accept Response MediaType](#accept-response-mediatype)
+
 
 ### Overview  
 DbWebApi is a .Net library that implement an entirely generic Web API for data-driven applications clients to call database (Oracle & SQL Server) stored procedures or functions out-of-box without any configuration or extra coding, the http response JSON or XML will have all Result Sets, Output Parameters and Return Value. For cross-domain access, client can request JSONP response. If client request a CSV format (accept: text/csv), the http response will transmit one result set as a CSV stream for large amounts of data. DbWebApi also supports xlsx (Excel 2007/2010) format response for multiple resultsets (each resultset presents as an Excel worksheet). While being regarded as a proxy service, DbWebApi reflects in two directions: Data Access Proxy and Media Format Proxy.
