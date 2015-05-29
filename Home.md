@@ -32,6 +32,14 @@ With DbWebApi you can access SQL Server or Oracle package stored procedure like
         - [Url](#url)
         - [Input Parameters](#input-parameters)
         - [Accept Response MediaType](#accept-response-mediatype)
+    - [HTTP Response](#http-response)
+        - [Response data internal structure](#response-data-internal-structure)
+        - [Response body formats](#response-body-formats)
+            - [application/json, text/json](#applicationjson-textjson)
+            - [application/xml, text/xml](#applicationxml-textxml)
+            - [text/csv](#textcsv)
+        - [Property Naming Convention](#property-naming-convention)
+
 
 
 ### Overview  
@@ -354,7 +362,7 @@ If you don't have any item in the "inTvpCategories", but you still want to execu
 ```
 * Control in high level (start point: StoredProcedureResponse), you can create a new XyzMediaTypeFormatter class as [classical tutorial](http://www.asp.net/web-api/overview/formats-and-model-binding/media-formatters) shows.
   
-
+### HTTP Response
 #### Response data internal structure
 ``` CSharp
     public class StoredProcedureResponse
