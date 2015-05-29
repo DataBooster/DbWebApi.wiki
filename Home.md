@@ -25,7 +25,7 @@ With DbWebApi you can access SQL Server or Oracle package stored procedure like
 ### Contents:
 - [Overview](#Overview)
 - [What are the benefits of DbWebApi?](#what-are-the-benefits-of-dbwebapi)
-- [Usage](#usage)
+- [Usage - server side](#usage)
     - [ApiController](#apicontroller)
     - [Web.config](#webconfig)
     - [HTTP Request](#http-request)
@@ -39,8 +39,24 @@ With DbWebApi you can access SQL Server or Oracle package stored procedure like
             - [application/xml, text/xml](#applicationxml-textxml)
             - [text/csv](#textcsv)
         - [Property Naming Convention](#property-naming-convention)
-
-
+        - [Exceptions](#exceptions)
+        - [Permission Control](#permission-control)
+        - [UserName](#username)
+    - [Performance](#performance)
+    - [Bulk Manipulation](#bulk-manipulation)
+- [Clients](#clients)
+    - [.Net Client](#net-client)
+    - [JavaScript Client](#javascript-client)
+        - [Cross-domain](#cross-domain)
+            - [JSONP for now](#jsonp-for-now-added-server-lib-v124-client-js-v108-alpha)
+            - [CORS later](#cors-later)
+    - [PowerShell Client](#powershell-client)
+        - [Bulk Data Post Back](#bulk-data-post-back)
+- [Restrictions](#restrictions)
+- [NuGet](#nugget)
+    - [Server side](#server-side)
+    - [Clients](#clients-1)
+- [Examples](#examples)
 
 ### Overview  
 DbWebApi is a .Net library that implement an entirely generic Web API for data-driven applications clients to call database (Oracle & SQL Server) stored procedures or functions out-of-box without any configuration or extra coding, the http response JSON or XML will have all Result Sets, Output Parameters and Return Value. For cross-domain access, client can request JSONP response. If client request a CSV format (accept: text/csv), the http response will transmit one result set as a CSV stream for large amounts of data. DbWebApi also supports xlsx (Excel 2007/2010) format response for multiple resultsets (each resultset presents as an Excel worksheet). While being regarded as a proxy service, DbWebApi reflects in two directions: Data Access Proxy and Media Format Proxy.
