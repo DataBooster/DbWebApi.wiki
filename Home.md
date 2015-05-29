@@ -691,8 +691,19 @@ Invoke-RestMethod -UseDefaultCredentials -method Post -Uri "http://dbwebapi.test
     - [PL/SQL Associative Array Parameters](http://docs.oracle.com/cd/E51173_01/win.122/e17732/featOraCommand.htm#ODPNT250) (Oracle)  
 Oracle uses another style,  each parameter must be separated as an array of simple data type. See following example,
 ``` PowerShell
-
+$impData = Import-Csv -Path "D:\Test\bulk-100s.csv";
+$inpms = @{inItemIds= [int[]] @(0) * $impData.Length; inItemNames=[string[]] @("") * $import.Length; inItemValues=[decimal[]] @(0) * $import.Length; inBatchComment = "This is a test load."};
+[int]$i = 0;
+foreach ($item in $import) {
+    $inpms.inItemIds[$i] = $item.ItemId;
+    $inpms.inItemNames[$i] = $item.ItemName;
+    $inpms.inItemValues[$i] = $item.ItemValue;
+    $i++;
+}
+Invoke-RestMethod -UseDefaultCredentials -method Post -Uri "http://dbwebapi.test.net/oradev/test_schema.tst_package.bulk_write" -Body (ConvertTo-Json $inpms) -ContentType "application/json";
 ```
+*Tips:*  
+
 
 PowerShell is true powerful to do more solid work with less coding. Especially for back office system-integration applications, heterogeneous techniques across different systems can be leveraged by PowerShell's interoperability with consistent pipeline mechanism. It's also extremely handy to use PowerShell as a test/debug tool. With PowerShell, you would even didn't want to use Fiddler for Web API testing any more. In PowerShell, the data is visualized and extremely flexible to be quickly modified interactively.  
 
