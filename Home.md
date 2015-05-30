@@ -36,6 +36,15 @@ With DbWebApi you can access SQL Server or Oracle package stored procedure like
             - [PL/SQL Associative Array Parameters](#associative-array-parameters)
             - [Table-Valued Parameters](#table-valued-parameters)
         - [Accept Response MediaType](#accept-response-mediatype)
+            - [JSON](#accept-json)
+            - [JSONP](#accept-jsonp)
+            - [XML](#accept-xml)
+            - [Excel .xlsx](#accept-xlsx)
+            - [CSV](#accept-csv)
+            - [Razor Templating](#accept-razor-templating)
+            - [Other MediaTypes](#accept-other-mediatypes)
+                - [Control in low level](#other-mediatype-low-lev)
+                - [Control in high level](#other-mediatype-high-lev)
     - [HTTP Response](#http-response)
         - [Response data internal structure](#response-data-internal-structure)
         - [Response body formats](#response-body-formats)
@@ -300,7 +309,7 @@ If you don't have any item in the "inTvpCategories", but you still want to execu
 .
 
 ##### Accept Response MediaType:  
-1. JSON (default)  
+1. <a name="accept-json"></a>JSON (default)  
     Specify in request header:  
     Accept: application/json  
     or  
@@ -310,7 +319,7 @@ If you don't have any item in the "inTvpCategories", but you still want to execu
     or specify in UriPathExtension which depends on your url routing  
        (e.g. http://BaseUrl/YourDatabase.dbo.prj_GetRule/json)  
 
-2. JSONP  
+2. <a name="accept-jsonp"></a>JSONP  
     QueryString must contain **callback** parameter _(the name can be configured)_  
     and (  
     Specify in request header:  
@@ -325,7 +334,7 @@ If you don't have any item in the "inTvpCategories", but you still want to execu
        (e.g. http://BaseUrl/YourDatabase.dbo.prj_GetRule/jsonp)  
     )  
 
-3. XML  
+3. <a name="accept-xml"></a>XML  
     Specify in request header:  
     Accept: application/xml  
     or  
@@ -335,7 +344,7 @@ If you don't have any item in the "inTvpCategories", but you still want to execu
     or specify in UriPathExtension which depends on your url routing  
        (e.g. http://BaseUrl/YourDatabase.dbo.prj_GetRule/xml)  
 
-4. xlsx (Excel 2007 and later)  
+4. <a name="accept-xlsx"></a>xlsx (Excel 2007 and later)  
     Specify in request header:  
     Accept: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet  
     or  
@@ -348,7 +357,7 @@ If you don't have any item in the "inTvpCategories", but you still want to execu
        (e.g. http://BaseUrl/YourDatabase.dbo.prj_GetRule/xlsx)  
     Notes: Since xlsx content presents as an attachment, so you can specify a filename for convenience by query string: FileName=\[save_as\] (default: \[save_as\].xlsx).  
 
-5. CSV  
+5. <a name="accept-csv"></a>CSV  
     Specify in request header:  
     Accept: text/csv  
     or specify in query string: ?format=csv  
@@ -357,7 +366,7 @@ If you don't have any item in the "inTvpCategories", but you still want to execu
        (e.g. http://BaseUrl/YourDatabase.dbo.prj_GetRule/csv)  
     Notes: CSV response will only return the first (or one specified zero indexed result set in query string: ResultSet=i) result set if your stored procedure has multiple result sets. Since CSV content presents as an attachment, so you can specify a filename for convenience by query string: FileName=\[save_as\] (default: \[save_as\].csv).  
 
-6. Razor Templating    
+6. <a name="accept-razor-templating"></a>Razor Templating    
     Specify in request header:  
     Accept: text/razor  
     or  
@@ -369,10 +378,10 @@ If you don't have any item in the "inTvpCategories", but you still want to execu
     Notes: To send a Razor request, the template text must be provided in a conventionalized parameter {RazorTemplate=} in either json body of post request or query string of get request, if the template text is a output parameter name of the stored procedure, the string content of that output parameter will be used as the actual template text. Two optional parameters: {RazorEncoding=Raw|Html} _(default is Raw)_ and {RazorLanguage=CSharp|VisualBasic} _(default is CSharp)_.   
     Model's Data: Inside Razor template, the **@Model** directive represents your strored procedure's result data. _(E.g.  @Model.OutputParameters.outSomeThing - is the value of output parameter outSomeThing, @Model.ResultSets[0][0].SomeProperty - is the value of Some_Property column of the first row of the first resultset)_  
  
-7. Other MediaTypes  
+7. <a name="accept-other-mediatypes"></a>Other MediaTypes  
     To support new MediaType, you can:
 
-* Control in low level (DbDataReader and writeStream), you can create a new class that implements the interface **IFormatPlug**, and register it in your HttpConfiguration. Just like following CSV and xlsx did:
+* <a name="other-mediatype-low-lev"></a>Control in low level (DbDataReader and writeStream), you can create a new class that implements the interface **IFormatPlug**, and register it in your HttpConfiguration. Just like following CSV and xlsx did:
 ``` CSharp
     public static void RegisterDbWebApi(this HttpConfiguration config)
     {
@@ -380,7 +389,7 @@ If you don't have any item in the "inTvpCategories", but you still want to execu
         config.AddFormatPlug(new XlsxFormatPlug());
     }
 ```
-* Control in high level (start point: StoredProcedureResponse), you can create a new XyzMediaTypeFormatter class as [classical tutorial](http://www.asp.net/web-api/overview/formats-and-model-binding/media-formatters) shows.
+* <a name="other-mediatype-high-lev"></a>Control in high level (start point: StoredProcedureResponse), you can create a new XyzMediaTypeFormatter class as [classical tutorial](http://www.asp.net/web-api/overview/formats-and-model-binding/media-formatters) shows.
   
 ### HTTP Response
 #### Response data internal structure
