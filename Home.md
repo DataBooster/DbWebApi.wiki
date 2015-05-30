@@ -140,7 +140,7 @@ The sample [WebApiConfig.cs](https://github.com/DataBooster/DbWebApi/blob/master
 ##### Url:  
 As registered in your [WebApiConfig](https://github.com/DataBooster/DbWebApi/blob/master/Examples/MyDbWebApi/App_Start/WebApiConfig.cs) Routes (e.g. http://BaseUrl/Your.StoredProcedure.FullyQualifiedName)  
 ##### Input Parameters
-* <a href="#simple-parameters"></a>Simple Parameters  
+* <a name="simple-parameters"></a>Simple Parameters  
 Only required input-parameters of the stored procedure/function need to be specified in your request body as JSON format (Content-Type: application/json). Don't put parameter prefix ('@' or ':') in the JSON body.  
 For example, a SQL Server Stored Procedure:  
 ``` SQL
@@ -160,7 +160,7 @@ The request JSON should look like:
 ```
 Parameter names are case-insensitive.
 
-* <a href="#array-of-parameter-sets"></a>Array of Parameter Sets  
+* <a name="array-of-parameter-sets"></a>Array of Parameter Sets  
 To pass bulk of same structure data back to database, you can just encapsulate all sets of parameters into an array like:
 ``` JSON
 [
@@ -186,7 +186,7 @@ For above example, the Web API server side will iteratively invoking database st
 *Notes:  
 BulkExecute reads bulk sets of parameters from the request message body only, it means only HTTP POST and PUT can be used to send BulkExecute request, and only JSON and XML are acceptable media types for bulk response. If this limitation does counteract its conveniences you gain, please consider using following alternatives.*
 
-* <a href="#associative-array-parameters"></a>[PL/SQL Associative Array Parameters](http://docs.oracle.com/cd/E51173_01/win.122/e17732/featOraCommand.htm#BABBDHBB) (Oracle):  
+* <a name="associative-array-parameters"></a>[PL/SQL Associative Array Parameters](http://docs.oracle.com/cd/E51173_01/win.122/e17732/featOraCommand.htm#BABBDHBB) (Oracle):  
 In Oracle database, you can use PL/SQL Associative Array Parameters (Bulk Binds) to reduce loop overhead for performance sake (avoid too many context switches between the PL/SQL and SQL engines). For example, in database side:
 ``` SQL
 TYPE NUMBER_ARRAY IS TABLE OF NUMBER INDEX BY PLS_INTEGER;
@@ -213,7 +213,7 @@ The request JSON should look like:
 }
 ```
 
-* <a href="#table-valued-parameters"></a>[Table-Valued Parameters](https://msdn.microsoft.com/en-us/library/bb675163.aspx) (SQL Server 2008+):  
+* <a name="table-valued-parameters"></a>[Table-Valued Parameters](https://msdn.microsoft.com/en-us/library/bb675163.aspx) (SQL Server 2008+):  
 In SQL Server 2008 or later, [Table-Valued Parameter](https://msdn.microsoft.com/en-us/library/bb510489.aspx) provides an equifinality of Associative Array Bulk Binds, but the implementation styles have different looks. For example, in database side:
 ``` SQL
 CREATE TYPE dbo.CategoryTableType AS TABLE
