@@ -84,6 +84,15 @@ DbWebApi is a .Net library that implement an entirely generic Web API for data-d
 
 In other words, DbWebApi provides an alternative way to implement your Web APIs by implementing some stored procedures or functions in database. The DbWebApi will expose these stored procedures or functions as Web APIs straight away.
 
+In essence, DbWebApi is still a ASP.NET Web API instead of a naked tunnel for database, just be generic, and provides a few extension methods to your ASP.NET Web API services.
+
+- Security:  
+What security you did for your existing Web API services, can still apply in the DbWebApi.
+
+- Data Contract:  
+Since there is no setup at all in DbWebApi, the domain entities returned from DbWebApi simply reflect the result sets returned from your stored procedure. So the data contract is driven by your stored procedure.  
+To isolate the downstream consumers from raw schemas, you can slimly achieve the isolation in your stored procedure, or do some data transportation after DbWebApi. Actually, the contract transformation can be done in any node of the intermediate links for your data flow. Just to keep simple, and reduce unnecessary repetitive isolations in every nodes over and over again.
+
 ### What are the benefits of DbWebApi?
 
 - The underlying tenet:  
