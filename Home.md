@@ -179,7 +179,7 @@ ALTER PROCEDURE dbo.prj_GetRule
     @outRuleDesc varchar(256) = NULL OUTPUT
 AS  ...
 ```
-The request JSON should look like:  
+The payload JSON should look like:  
 ``` JSON
 {
     "inRuleDate":"2015-02-03T00:00:00Z",
@@ -227,7 +227,7 @@ PROCEDURE WRITE_BULK_DATA
 );
 
 ```
-The request JSON should look like:  
+The payload JSON should look like:  
 ``` JSON
 {
     "inGroupID": 108,
@@ -250,7 +250,7 @@ CREATE TYPE dbo.CategoryTableType AS TABLE
 CREATE PROCEDURE dbo.usp_UpdateCategories 
     (@inGroupID int, @inTvpCategories dbo.CategoryTableType READONLY)
 ```
-The request JSON should look like:  
+The payload JSON should look like:  
 ``` JSON
 {
     "inGroupID": 108,
@@ -319,7 +319,7 @@ Unlike outer parameters bind-by-name (as above exampled "inGroupID" and "inTvpCa
 ```
 *According to this, you can control the order of properties in JSON Serialization by this sort of lazy way.*   
 Notes:  
-If you don't have any item in the "inTvpCategories", but you still want to execute the stored procedure dbo.usp_UpdateCategories with an empty table-value, please remove the whole "inTvpCategories" parameter from the JSON request as below:
+If you don't have any item in the "inTvpCategories", but you still want to execute the stored procedure dbo.usp_UpdateCategories with an empty table-value, please remove the whole "inTvpCategories" parameter from the JSON payload as below:
 ``` JSON
 {
     "inGroupID": 108
