@@ -1,4 +1,5 @@
-# DbWebApi - Extension to ASP.NET Web API
+# DbWebApi
+-------------------------------- Extension to ASP.NET Web API
 
 ### What is it?
 
