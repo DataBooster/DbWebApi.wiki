@@ -40,7 +40,7 @@ With DbWebApi you can access SQL Server or Oracle package stored procedures out 
             - [Table-Valued Parameters](#table-valued-parameters)
         - [Accept Response MediaType](#accept-response-mediatype)
             - [JSON](#accept-json)
-            - [BSON](#accept-bson) _(only available to targetFramework="4.5" or above - ASP.NET Web API 2)_
+            - [BSON](#accept-bson) _(only available to targetFramework="4.5" or higher - ASP.NET Web API 2)_
             - [JSONP](#accept-jsonp)
             - [XML](#accept-xml)
             - [Excel .xlsx](#accept-xlsx)
@@ -343,7 +343,7 @@ If you don't have any item in the "inTvpCategories", but you still want to execu
     or specify in UriPathExtension which depends on your url routing  
        (e.g. http://BaseUrl/YourDatabase.dbo.prj_GetRule/json)  
 
-2. <a name="accept-bson"></a>BSON _(only available to targetFramework="4.5" or above - ASP.NET Web API 2)_  
+2. <a name="accept-bson"></a>BSON _(only available to targetFramework="4.5" or higher - ASP.NET Web API 2)_  
     Specify in request header:  
     Accept: application/bson  
     or specify in query string: ?format=bson  
@@ -871,5 +871,7 @@ namespace MyDbWebApi
 ```
 
 According to your own circumstances, above should be modified as needed, just like the most basic settings should be applied on an Empty ASP.NET Web API project.
+
+Notes: the example web sites are just for hosting the DbWebApi, there is no default page in them, so you would see HTTP Error 403.14 when you open the nonexistent home page, that's normal.
 
 Welcome all feedback through the [Discussions](https://dbwebapi.codeplex.com/discussions) or [Issues](https://github.com/DataBooster/DbWebApi/issues).
