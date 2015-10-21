@@ -577,7 +577,7 @@ For above example stored procedure with *XmlAsAttribute=true*, the response beco
     - None: Do not emit any data type information in XML.
 
 Above options only provide some simple controls on XML styles.  
-For other XML format control, you may need to further apply [XDT](http://xdt.codeplex.com/) or raw XSLT transformation ... even hard coding in client side.
+For other XML format controls, you may still need to further apply [XDT](http://xdt.codeplex.com/) or raw XSLT transformations ... even hard coding in client side.
 
 .
 
