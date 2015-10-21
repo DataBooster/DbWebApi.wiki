@@ -539,6 +539,43 @@ For response to bulk execute request, each of such JSON object will be further e
 ```
 For response to bulk execute request, each of such XML object will be further encapsulated into an outer array.
 
+There are a few options can be applied in Url query string to control the XML style:
+* XmlNullValue
+    - true: (default) Emit all null(DBNull) value properties(columns) into XML
+    - false: Do not emit any null(DBNull) value properties(columns) into XML
+
+* XmlAsAttribute
+    - false: (default) Serialize properties(columns) as XML elements
+    - true: Serialize properties(columns) as XML attributes, null(DBNull) value will be rendered as empty string if XmlNullValue=true. For example:
+``` XML
+<StoredProcedureResponse xmlns:i="http://www.w3.org/2001/XMLSchema-instance" SerializePropertyAsAttribute="true" EmitNullValue="true" TypeSchema="None">
+  <ResultSets>
+    <ResultSet>
+      <Record COL_1="2015-02-03T00:00:00" COL_2="3.14159" COL_3="Hello World1" COL_4="" COL_5="0" />
+      <Record COL_1="2015-02-02T00:00:00" COL_2="3.14159" COL_3="" COL_4="1234567.800099" COL_5="1" />
+      <Record COL_1="2015-02-01T00:00:00" COL_2="3.14159" COL_3="Hello World3" COL_4="" COL_5="2" />
+      <Record COL_1="2015-01-31T00:00:00" COL_2="3.14159" COL_3="" COL_4="9876541.230091" COL_5="3" />
+    </ResultSet>
+    <ResultSet>
+      <Record COL_A="100" COL_B="fooA" COL_C="0" />
+      <Record COL_A="200" COL_B="fooB" COL_C="" />
+      <Record COL_A="300" COL_B="fooC" COL_C="1" />
+    </ResultSet>
+    <ResultSet>
+      <Record NOTE="Test1 for the third result set" />
+      <Record NOTE="Test2 for the third result set" />
+    </ResultSet>
+  </ResultSets>
+  <OutputParameters outRuleDesc="This is a test output parameter value." outSumTotal="888888.88" outRC1="" />
+  <ReturnValue i:nil="true" />
+</StoredProcedureResponse>
+```
+
+* XmlTypeSchema (only available when XmlAsAttribute=false)
+    - Xsd: Emit XSD data type information (such as i:type="x:dateTime" ...) for each property(column)'s XML element
+    - Net: Emit .Net data type information (such as z:Type="System.DateTime" ...) for each property(column)'s XML element
+    - None: Do not emit any data type information in XML
+
 ##### text/csv  
     Sample:
 ``` CSV
