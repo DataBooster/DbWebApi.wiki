@@ -576,6 +576,8 @@ For above example stored procedure with *XmlAsAttribute=true*, the response beco
     - Net: Emit .Net data type information *(E.g. z:Type="System.DateTime" ...)* for each property(column)'s XML element.
     - None: Do not emit any data type information in XML.
 
+These options only provide above simple controls on XML styles. For other XML format control, you may need to further apply [XDT](http://xdt.codeplex.com/), raw XSLT Transformation ... even hard coding in client side.
+
 .
 
 ##### text/csv  
