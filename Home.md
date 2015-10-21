@@ -546,8 +546,8 @@ There are a few options can be applied in Url query string to control the XML st
 
 * XmlAsAttribute
     - **false**: **(default)** Serialize properties(columns) as XML elements
-    - true: Serialize properties(columns) as XML attributes, null(DBNull) value will be rendered as empty string if XmlNullValue=true.
-    For above example stored procedure with XmlAsAttribute=true, it will respond:
+    - true: Serialize properties(columns) as XML attributes, null(DBNull) value will be rendered as empty string if *XmlNullValue=true*.  
+    For above example stored procedure with *XmlAsAttribute=true*, it will respond:
 ``` XML
 <StoredProcedureResponse xmlns:i="http://www.w3.org/2001/XMLSchema-instance" SerializePropertyAsAttribute="true" EmitNullValue="true" TypeSchema="None">
   <ResultSets>
@@ -571,9 +571,9 @@ There are a few options can be applied in Url query string to control the XML st
   <ReturnValue i:nil="true" />
 </StoredProcedureResponse>
 ```
-* XmlTypeSchema (only available when XmlAsAttribute=false)
-    - **Xsd**: **(default)** Emit XSD data type information (E.g. i:type="x:dateTime" ...) for each property(column)'s XML element
-    - Net: Emit .Net data type information (E.g. z:Type="System.DateTime" ...) for each property(column)'s XML element
+* XmlTypeSchema *(only available when XmlAsAttribute=false)*
+    - **Xsd**: **(default)** Emit XSD data type information *(E.g. i:type="x:dateTime" ...)* for each property(column)'s XML element
+    - Net: Emit .Net data type information *(E.g. z:Type="System.DateTime" ...)* for each property(column)'s XML element
     - None: Do not emit any data type information in XML
 
 
