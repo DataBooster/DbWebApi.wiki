@@ -541,13 +541,13 @@ For response to bulk execute request, each of such XML object will be further en
 
 There are a few options can be applied in Url query string to control the XML style:
 * XmlNullValue
-    - **true**: **(default)** Emit all null(DBNull) value properties(columns) into XML
-    - false: Do not emit any null(DBNull) value properties(columns) into XML
+    - **true**: **(default)** Emit all null(DBNull) value properties(columns) into XML.
+    - false: Do not emit any null(DBNull) value properties(columns) into XML.
 
 * XmlAsAttribute
-    - **false**: **(default)** Serialize properties(columns) as XML elements
+    - **false**: **(default)** Serialize properties(columns) as XML elements.
     - true: Serialize properties(columns) as XML attributes, null(DBNull) value will be rendered as empty string if *XmlNullValue=true*.  
-    For above example stored procedure with *XmlAsAttribute=true*, it will respond:
+For above example stored procedure with *XmlAsAttribute=true*, the response becomes:
 ``` XML
 <StoredProcedureResponse xmlns:i="http://www.w3.org/2001/XMLSchema-instance" SerializePropertyAsAttribute="true" EmitNullValue="true" TypeSchema="None">
   <ResultSets>
@@ -572,10 +572,11 @@ There are a few options can be applied in Url query string to control the XML st
 </StoredProcedureResponse>
 ```
 * XmlTypeSchema *(only available when XmlAsAttribute=false)*
-    - **Xsd**: **(default)** Emit XSD data type information *(E.g. i:type="x:dateTime" ...)* for each property(column)'s XML element
-    - Net: Emit .Net data type information *(E.g. z:Type="System.DateTime" ...)* for each property(column)'s XML element
-    - None: Do not emit any data type information in XML
+    - **Xsd**: **(default)** Emit XSD data type information *(E.g. i:type="x:dateTime" ...)* for each property(column)'s XML element.
+    - Net: Emit .Net data type information *(E.g. z:Type="System.DateTime" ...)* for each property(column)'s XML element.
+    - None: Do not emit any data type information in XML.
 
+    
 
 ##### text/csv  
     Sample:
