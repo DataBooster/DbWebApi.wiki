@@ -539,7 +539,7 @@ For response to bulk execute request, each of such JSON object will be further e
 ```
 For response to bulk execute request, each of such XML object will be further encapsulated into an outer array.
 
-There are a few options can be applied in Url query string to control the XML style:
+There are a few options can be applied in Url **query string** to control the XML style:
 * XmlNullValue
     - **true**: **(default)** Emit all null(DBNull) value properties(columns) into XML.
     - false: Do not emit any null(DBNull) value properties(columns) into XML.
@@ -577,7 +577,7 @@ For above example stored procedure with *XmlAsAttribute=true*, the response beco
     - None: Do not emit any data type information in XML.
 
 Above options only provide some simple controls on XML styles.  
-For other XML format control, you may need to further apply [XDT](http://xdt.codeplex.com/), raw XSLT transformation ... even hard coding in client side.
+For other XML format control, you may need to further apply [XDT](http://xdt.codeplex.com/) or raw XSLT transformation ... even hard coding in client side.
 
 .
 
