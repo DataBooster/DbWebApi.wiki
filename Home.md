@@ -115,7 +115,6 @@ Please reference the sample [DbWebApiController.cs](https://github.com/DataBoost
 ``` CSharp
 using System.Net.Http;
 using System.Web.Http;
-using System.Collections.Generic;
 using DataBooster.DbWebApi;
 
 namespace MyDbWebApi.Controllers
@@ -123,43 +122,24 @@ namespace MyDbWebApi.Controllers
     [DbWebApiAuthorize]
     public class DbWebApiController : ApiController
     {
+        /// <param name="sp">Stored Procedure's fully qualified name</param>
+        /// <param name="allParameters">Auto-binding from the request body</param>
         [AcceptVerbs("GET", "POST", "PUT", "DELETE", "OPTIONS")]
-        public HttpResponseMessage Execute(string sp, Dictionary<string, object> parameters)
+        public HttpResponseMessage DynExecute(string sp, InputParameters allParameters)
         {
-            return this.ExecuteDbApi(sp, Request.GatherInputParameters(parameters));
-        }
+            // Supplement input parameters from URI query string.
+            allParameters = InputParameters.SupplementFromQueryString(allParameters, Request);
 
-        [AcceptVerbs("POST", "PUT")]
-        public HttpResponseMessage BulkExecute(string sp, List<Dictionary<string, object>> listOfParametersDict)
-        {
-            Request.BulkGatherInputParameters(listOfParametersDict);
-            return this.BulkExecuteDbApi(sp, listOfParametersDict);
+            // The main entry point to call the DbWebApi.
+            return this.DynExecuteDbApi(sp, allParameters);
         }
     }
 }
 ```
-That's all, ExecuteDbApi and BulkExecuteDbApi are extension methods to ApiController.  
-Detail in [DbWebApiController.cs](https://github.com/DataBooster/DbWebApi/blob/master/Server/Sample/MyDbWebApi/Controllers/DbWebApiController.cs), you can also see another using approach that combines the Execute and BulkExecute as a DynExecute which auto-detect a post request body, invoking BulkExecute if sets of input parameters are encapsulated in an arrray; or invoking Execute if input parameters are encapsulated in a single dictionary.  
-
-``` CSharp
-// Execute a DbApi with a input parameters' dictionary
-// ExecuteDbApi built-in supports JSON, JSONP, XML, Excel xlsx, CSV and Razor Templating responses.
-public static HttpResponseMessage ExecuteDbApi(this ApiController apiController,
-                                               string sp, IDictionary<string, object> parameters)
-// sp:         Specifies the fully qualified name of database stored procedure or function
-// parameters: Specifies required input-parameters as name-value pairs
-```
-``` CSharp
-// Bulk execute a DbApi with a IList<IDictionary<string, object>> (a collection of input parameters collection)
-// Notes: BulkExecuteDbApi only supports JSON and XML MediaType responses.
-public static HttpResponseMessage BulkExecuteDbApi<T>(this ApiController apiController,
-                                               string sp, IList<T> listOfParameters)
-                                               where T : IDictionary<string, object>
-// sp:         Specifies the fully qualified name of database stored procedure or function
-// listOfParameters:
-//             Specifies a collection of required parameter dictionary for every call in the bulk execution
-```
-The sample [WebApiConfig.cs](https://github.com/DataBooster/DbWebApi/blob/master/Server/Sample/MyDbWebApi/App_Start/WebApiConfig.cs) demonstrates the Web API routing for these two actions.
+That's all, DynExecute is the extension method to ApiController.  
+_(It combines the Execute and BulkExecute methods internally, auto-detect a post request body, invoking BulkExecute if sets of input parameters are encapsulated in an arrray; or invoking Execute if input parameters are encapsulated in a single dictionary)_  
+Detail in [DbWebApiController.cs](https://github.com/DataBooster/DbWebApi/blob/master/Server/Sample/MyDbWebApi/Controllers/DbWebApiController.cs).
+And the sample [WebApiConfig.cs](https://github.com/DataBooster/DbWebApi/blob/master/Server/Sample/MyDbWebApi/App_Start/WebApiConfig.cs) demonstrates the Web API routing for this action.
 
 #### Web.config  
 "<u>DataBooster.DbWebApi.MainConnection</u>" is the only one configuration item needs to be customized:
