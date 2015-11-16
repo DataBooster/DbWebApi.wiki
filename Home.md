@@ -174,13 +174,13 @@ The sample [WebApiConfig.cs](https://github.com/DataBooster/DbWebApi/blob/master
 As registered in your [WebApiConfig](https://github.com/DataBooster/DbWebApi/blob/master/Server/Sample/MyDbWebApi/App_Start/WebApiConfig.cs) Routes (e.g. http://BaseUrl/Your.StoredProcedure.FullyQualifiedName)  
 ##### Input Parameters  
 DbWebApi takes advantages of the Parameter-Binding mechanism in ASP.NET Web API. Current implementation is self-adaptive to four kinds of media types:
-- JSON format request (Content-Type: application/json or text/json)
-- XML format request (Content-Type: application/xml or text/xml)
-- HTML Form request (Content-Type: application/x-www-form-urlencoded)
-- Multipart MIME request (Content-Type: multipart/form-data) - for file upload
+- JSON format request _(Content-Type: application/json or text/json)_
+- XML format request _(Content-Type: application/xml or text/xml)_
+- HTML Form request _(Content-Type: application/x-www-form-urlencoded)_
+- Multipart MIME request _(Content-Type: multipart/form-data)_ - for file upload
 
 
-* <a name="simple-parameters"></a>Simple Parameters  
+###### <u>Simple Parameters</u>  
 Only required input-parameters of the stored procedure/function need to be specified in your request body as JSON format (Content-Type: application/json). Don't put parameter prefix ('@' or ':') in the JSON body.  
 For example, a SQL Server Stored Procedure:  
 ``` SQL
@@ -200,7 +200,33 @@ The payload JSON should look like:
 ```
 Parameter names are case-insensitive.
 
-* <a name="array-of-parameter-sets"></a>Array of Parameter Sets  
+If you use XML request _(content-Type: application/xml or text/xml)_, the message body should look like:
+``` XML
+<AnyRootName>
+  <inRuleDate>2015-02-03T00:00:00Z</inRuleDate>
+  <inRuleId>108</inRuleId>
+</AnyRootName>
+```
+or
+``` XML
+<AnyRootName xmlns:i="http://www.w3.org/2001/XMLSchema-instance" xmlns:x="http://www.w3.org/2001/XMLSchema">
+  <inRuleDate i:type="x:dateTime">2015-02-03T00:00:00Z</inRuleDate>
+  <inRuleId i:type="x:int">108</inRuleId>
+</AnyRootName>
+```
+or
+``` XML
+<AnyRootName xmlns:i="http://www.w3.org/2001/XMLSchema-instance" xmlns:z="http://schemas.microsoft.com/2003/10/Serialization/">
+  <inRuleDate z:Type="System.DateTime" z:Assembly="0">2015-02-03T00:00:00Z</inRuleDate>
+  <inRuleId z:Type="System.Int32" z:Assembly="0">108</inRuleId>
+</AnyRootName>
+```
+or
+``` XML
+<AnyName inRuleDate="2015-02-03T00:00:00Z" inRuleId="108" />
+```
+
+###### <u>Array of Parameter Sets</u>  
 To pass bulk of same structure data back to database, you can just encapsulate all sets of parameters into an array like:
 ``` JSON
 [
