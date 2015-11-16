@@ -225,6 +225,35 @@ or
 ``` XML
 <AnyName inRuleDate="2015-02-03T00:00:00Z" inRuleId="108" />
 ```
+If you want to use HTML Form (although you are unlikely to do so), the form body can be:
+``` HTML
+<form id="form1" method="post" action="api/Your.StoredProcedure.FullyQualifiedName/json"
+    enctype="application/x-www-form-urlencoded">
+    <div><label for="inRuleDate">Input Rule Date</label></div>
+    <div><input name="inRuleDate" type="text" /></div>
+    <div><label for="inRuleId">Input Rule Id</label></div>
+    <div><input name="inRuleId" type="text" /></div>
+    <div><input type="submit" value="Submit" /></div>
+</form>
+```
+If you need to upload some files into database, Multipart Form Data is a really simple way:
+``` HTML
+<form id="form1" method="post" action="api/Your.StoredProcedure.FullyQualifiedName/json"
+    enctype="multipart/form-data">
+    <div><label for="inRuleDate">Input Rule Date</label></div>
+    <div><input name="inRuleDate" type="text" /></div>
+    <div><label for="inRuleId">Input Rule Id</label></div>
+    <div><input name="inRuleId" type="text" /></div>
+    <div><label for="inImageData">Image File</label><input name="inImageData" type="file" /></div>
+    <div><label for="inTextData">Text File</label><input name="inTextData" type="file" /></div>
+    <div><input type="submit" value="Submit" /></div>
+</form>
+```
+Notes:
+- For a binary type parameter of stored procedure, the uploaded binary data will be passed in straightforward without any transformation; _(for above instance, "inImageData" parameter)_  
+- For a string(text) type of stored procedure, the uploaded stream will be treated as UTF-8 encoding to be decoded back to a string, unless your file contains BOM (Byte Order Marks) _- it will detect encoding from the BOM_. Then pass the string into the stores procedure. _(for above instance, "inTextData" parameter)_
+
+.
 
 ###### <u>Array of Parameter Sets</u>  
 To pass bulk of same structure data back to database, you can just encapsulate all sets of parameters into an array like:
