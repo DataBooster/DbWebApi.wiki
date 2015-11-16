@@ -172,7 +172,14 @@ The sample [WebApiConfig.cs](https://github.com/DataBooster/DbWebApi/blob/master
 #### HTTP Request  
 ##### Url:  
 As registered in your [WebApiConfig](https://github.com/DataBooster/DbWebApi/blob/master/Server/Sample/MyDbWebApi/App_Start/WebApiConfig.cs) Routes (e.g. http://BaseUrl/Your.StoredProcedure.FullyQualifiedName)  
-##### Input Parameters
+##### Input Parameters  
+DbWebApi takes advantages of the Parameter-Binding mechanism in ASP.NET Web API. Current implementation is self-adaptive to four kinds of media types:
+- JSON format request (Content-Type: application/json or text/json)
+- XML format request (Content-Type: application/xml or text/xml)
+- HTML Form request (Content-Type: application/x-www-form-urlencoded)
+- Multipart MIME request (Content-Type: multipart/form-data) - for file upload
+
+
 * <a name="simple-parameters"></a>Simple Parameters  
 Only required input-parameters of the stored procedure/function need to be specified in your request body as JSON format (Content-Type: application/json). Don't put parameter prefix ('@' or ':') in the JSON body.  
 For example, a SQL Server Stored Procedure:  
