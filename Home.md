@@ -67,8 +67,9 @@ With DbWebApi you can access SQL Server or Oracle package stored procedures out 
     - [.Net Client](#net-client)
     - [JavaScript Client](#javascript-client)
         - [Cross-domain](#cross-domain)
-            - [JSONP for now](#jsonp-for-now-added-server-lib-v124-client-js-v108-alpha)
-            - [CORS later](#cors-later)
+            - [CORS](#cors)
+            - [JSONP](#jsonp-added-server-lib-v124-client-js-v108-alpha)
+            - [IE option](#ie-option)
     - [PowerShell Client](#powershell-client)
         - [Bulk Data Post Back](#bulk-data-post-back)
             - [Hundreds or less](#hundreds-or-less)
@@ -231,7 +232,7 @@ If you need to upload some files into database, Multipart Form Data is a really 
 ```
 Notes:
 - For a binary type parameter of stored procedure, the uploaded binary data will be passed in straightforward without any transformation; _(for above instance, "inImageData" parameter)_  
-- For a string(text) type of stored procedure, the uploaded stream will be treated as UTF-8 encoding to be decoded back to a string, unless your file contains BOM (Byte Order Marks) _- it will detect encoding from the BOM_. Then pass the string into the stores procedure. _(for above instance, "inTextData" parameter)_
+- For a string(text) type parameter of stored procedure, the uploaded stream will be treated as UTF-8 encoding to be decoded back to a string, unless your file contains BOM (Byte Order Marks) _- it will detect encoding from the BOM_. Then pass the string into the stores procedure. _(for above instance, "inTextData" parameter)_
 
 .
 
@@ -791,10 +792,18 @@ Alternatively, $.getDb can be used for HTTP GET if need be. All input parameters
 For the moment, the Client JavaScript Library (prerelease version 1.0.8-alpha) was tested on IE9 only.
 
 ##### Cross-domain  
-![](https://github.com/DataBooster/DbWebApi/blob/master/Doc/Images/ie9-cors.png)
-For intranet scenarios, browsers settings can be managed by your system administrator centralizedly. However, for internet scenarios, we can't just assume that end users will set their browsers to allow cross-domain calls.  
+###### CORS  
+The sample server project in this repository has built-in support for CORS in server side. You can change the "CorsOrigins" item of appSettings in the Web.config if you want to specify particular Origins.
+``` XML
+<configuration>
+  <appSettings>
+    <add key="CorsOrigins" value="*" />
+    <add key="CorsSupportsCredentials" value="true" />
+  </appSettings>
+</configuration>
+```
 
-###### JSONP for now (Added: Server Lib v1.2.4, Client JS v1.0.8-alpha) 
+###### JSONP (Added: Server Lib v1.2.4, Client JS v1.0.8-alpha) 
 JSONP is a practicable way _(although it seems a little rascal)_ to solve the cross-domain access puzzle before CORS (Cross-Origin Resource Sharing) is supported by all popular browsers.  
 Below example is a JSONP approach of above example,
 ``` javascript
@@ -811,17 +820,20 @@ Below example is a JSONP approach of above example,
 ```
 Notes: since JSONP sends request by HTTP GET method, BulkExecute can not be used by JSONP.  
 
-The server side:
+The server side [WebApiConfig.cs](https://github.com/DataBooster/DbWebApi/blob/master/Server/Sample/MyDbWebApi/App_Start/WebApiConfig.cs):
 ``` CSharp
     config.RegisterDbWebApi();
 ```
-will include JSONP support by default. If you don't want to support JSONP, you can remove the JsonpMediaTypeFormatter from the *config.Formatters* collection after that.  
-
-
-###### CORS later  
-Currently, the example server project in this repository supports _(untested)_ CORS in server side. However, IE's security setting _(Access data sources across domains)_ still disables CORS requests by default.
-``` javascript
+which will include JSONP support by default. If you don't want to support JSONP, please specify supportJsonp to be false:
+``` CSharp
+    config.RegisterDbWebApi(supportJsonp: false);
 ```
+###### IE option
+A third option is to change IE setting if neither of above options is applicable to your situation.  
+For intranet scenarios, browsers settings can be managed by your system administrator centralizedly.
+![](https://github.com/DataBooster/DbWebApi/blob/master/Doc/Images/ie9-cors.png)
+
+.
 
 #### PowerShell Client  
 In Windows PowerShell 3.0 or higher, [Invoke-RestMethod](https://technet.microsoft.com/en-us/library/hh849971.aspx) cmdlet is readily available. See following sample:
