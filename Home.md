@@ -806,7 +806,7 @@ _<u>Preflight Request 401 Issue with Windows Authentication</u>_
 
 Today (until 2015) a very common usage scenario:
 - Only Integrated Windows Authentication is enabled on IIS _(without anonymous authentication)_, and
-- The request body is JSON or XML media types - the Content-Type header is application/json, text/json, application/xml or text/xml.
+- The request body is JSON or XML media types - _the Content-Type header is application/json, text/json, application/xml or text/xml._
 
 Usually the CORS preflight will fail by a 401 unauthorized error _(Access is denied due to invalid credentials)_ in this scenario. The root of this problem came from an awkward preflight rule in W3C specifications.
 - Since above case doesn't meet the exemption conditions for browser to skip the preflight request, so browser will start the additional preflight request;
