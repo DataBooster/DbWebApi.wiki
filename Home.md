@@ -792,7 +792,7 @@ Alternatively, $.getDb can be used for HTTP GET if need be. All input parameters
 
 ##### Cross-domain  
 ###### CORS  
-The sample server projects _(.Net4.5/WebApi2 versions)_ in this repository have built-in support for CORS. You can change the "CorsOrigins" item of appSettings in the Web.config if you want to specify particular Origins.
+The sample server projects _(.Net4.5/WebApi2 versions)_ in this repository have built-in support for CORS _(Cross-Origin Resource Sharing)_. You can change the "CorsOrigins" item of appSettings in the Web.config if you want to specify particular Origins.
 ``` XML
 <configuration>
   <appSettings>
@@ -815,7 +815,10 @@ Usually the CORS preflight will fail by a 401 unauthorized error _(Access is den
 - If the preflight request fails, the browser would never send the actual cross-origin request at all.
 
 <u>There are several ways to get around this uncomfortable issue</u>:
-
+- Use HTTP GET method to avoid sending application/json (or xml) Content-Type header - _Browser never send any body in GET request._  
+$.getDb(...) can encode input JSON object into a special parameter in query string.  
+_But there is a limitation on length of the URL, large data still requires the use of POST method, see the next ways then:_
+- In IIS, 
 .
 
 .
@@ -823,7 +826,7 @@ Usually the CORS preflight will fail by a 401 unauthorized error _(Access is den
 .
 
 ###### JSONP (Added: Server Lib v1.2.4, Client JS v1.0.8-alpha) 
-JSONP is a practicable way _(although it seems a little rascal)_ to solve the cross-domain access puzzle before CORS (Cross-Origin Resource Sharing) is supported by all popular browsers.  
+JSONP is a practicable way _(although it seems a little rascal)_ to solve the cross-domain access puzzle before CORS is supported by all popular browsers.  
 Below example is a JSONP approach of above example,
 ``` javascript
     ....
