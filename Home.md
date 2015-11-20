@@ -804,13 +804,13 @@ The sample server projects _(.Net4.5/WebApi2 versions)_ in this repository have 
 ```
 _<u>Preflight Request 401 Issue with Windows Authentication</u>_
 
-Today(until 2015) a very common usage scenario:
+Today (until 2015) a very common usage scenario:
 - Only Integrated Windows Authentication is enabled on IIS _(without anonymous authentication)_, and
 - The request body is JSON or XML media types - the Content-Type header is application/json, text/json, application/xml or text/xml.
 
-Usually the CORS Preflight will fail by a 401 Unauthorized error _(Access is denied due to invalid credentials)_. The root of this problem came from an awkward preflight rule in W3C specifications.
+Usually the CORS preflight will fail by a 401 unauthorized error _(Access is denied due to invalid credentials)_ in this scenario. The root of this problem came from an awkward preflight rule in W3C specifications.
 - Since above case doesn't meet the exemption conditions for browser to skip the preflight request, so browser will start the additional preflight request;
-- Browser would never include user credentials in preflight request; (Even though both server side's SupportsCredentials and browser side's withCredentials have been set to be true, they only apply to subsequent actual cross-origin requests instead of the preflight request.)
+- Browser would never include user credentials in preflight request; _(Even though both server side's SupportsCredentials and browser side's withCredentials have been set to be true, they only apply to subsequent actual cross-origin requests instead of the preflight request.)_
 - IIS would return a 401 to any anonymous request, within the 401 response would have some Windows Authentication headers that expect the client to start an authentication handshake. However the browser still stubbornly believe that preflight request shouldn't include any user credential, so just gives up;
 - If the preflight request fails, the browser would never send the actual cross-origin request at all.
 
