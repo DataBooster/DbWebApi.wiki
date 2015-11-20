@@ -789,19 +789,38 @@ By default, the $.postDb sets the withCredentials property of the internal xhrFi
 As the name implies, $.postDb uses HTTP POST to send a request;  
 Alternatively, $.getDb can be used for HTTP GET if need be. All input parameters are encapsulated into a special query string, and appended to the url for GET-requests.
 
-For the moment, the Client JavaScript Library (prerelease version 1.0.8-alpha) was tested on IE9 only.
 
 ##### Cross-domain  
 ###### CORS  
-The sample server project in this repository has built-in support for CORS in server side. You can change the "CorsOrigins" item of appSettings in the Web.config if you want to specify particular Origins.
+The sample server projects _(.Net4.5/WebApi2 versions)_ in this repository have built-in support for CORS. You can change the "CorsOrigins" item of appSettings in the Web.config if you want to specify particular Origins.
 ``` XML
 <configuration>
   <appSettings>
     <add key="CorsOrigins" value="*" />
     <add key="CorsSupportsCredentials" value="true" />
+    <add key="CorsPreflightMaxAge" value="3600" />
   </appSettings>
 </configuration>
 ```
+_<u>Preflight Request 401 Issue with Windows Authentication</u>_
+
+Today(until 2015) a very common usage scenario:
+- Only Integrated Windows Authentication is enabled on IIS _(without anonymous authentication)_, and
+- The request body is JSON or XML media types - the Content-Type header is application/json, text/json, application/xml or text/xml.
+
+Usually the CORS Preflight will fail by a 401 Unauthorized error _(Access is denied due to invalid credentials)_. The root of this problem came from an awkward preflight rule in W3C specifications.
+- Since above case doesn't meet the exemption conditions for browser to skip the preflight request, so browser will start the additional preflight request;
+- Browser would never include user credentials in preflight request; (Even though both server side's SupportsCredentials and browser side's withCredentials have been set to be true, they only apply to subsequent actual cross-origin requests instead of the preflight request.)
+- IIS would return a 401 to any anonymous request, within the 401 response would have some Windows Authentication headers that expect the client to start an authentication handshake. However the browser still stubbornly believe that preflight request shouldn't include any user credential, so just gives up;
+- If the preflight request fails, the browser would never send the actual cross-origin request at all.
+
+<u>There are several ways to get around this uncomfortable issue</u>:
+
+.
+
+.
+
+.
 
 ###### JSONP (Added: Server Lib v1.2.4, Client JS v1.0.8-alpha) 
 JSONP is a practicable way _(although it seems a little rascal)_ to solve the cross-domain access puzzle before CORS (Cross-Origin Resource Sharing) is supported by all popular browsers.  
