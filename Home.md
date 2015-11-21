@@ -836,7 +836,7 @@ _But there is a limitation on length of the URL, large data still requires the u
     });
     ....
 ```
-
+Here $.getDb('.../WhoAmI') acts as a bootstrapper,  
 .
 
 .
