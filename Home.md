@@ -818,7 +818,25 @@ Usually the CORS preflight will fail by a 401 unauthorized error _(Access is den
 - Use HTTP GET method to avoid sending application/json (or xml) Content-Type header - _Browser never send any body in GET request._  
 $.getDb(...) can encode input JSON object into a special parameter in query string.  
 _But there is a limitation on length of the URL, large data still requires the use of POST method, see the next ways then:_
-- In IIS, 
+- Attach cross-origin POST requests in any one very lightweight GET request's callback function, as in the following example:
+``` javascript
+    ....
+    var input = {
+        inDate: $.utcDate(2015,03,10)
+    };
+    $.getDb('http://dbwebapi.dev.com/oradev/api/Misc/WhoAmI', null, function (me) {
+        $.postDb('http://dbwebapi.dev.com/oradev/test_schema.prj_package.foo',
+             input,
+             function (data) {
+                 ....
+             });
+        ...
+        $.postDb('http://dbwebapi.dev.com/oradev/other_more', ...);
+        ...
+    });
+    ....
+```
+
 .
 
 .
