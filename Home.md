@@ -836,7 +836,8 @@ _But there is a limitation on length of the URL, large data still requires the u
     });
     ....
 ```
-Here $.getDb('.../WhoAmI') acts as a bootstrapper,  
+Here $.getDb('.../WhoAmI') acts as a bootstrapper, it makes the browser to start an authentication handshake, once IIS authenticates the request, [the default behavior of IIS](https://msdn.microsoft.com/en-us/library/aa347548.aspx) will cache a token or ticket on the server for the connection, then the immediate preflight request on the same connection is not required to be authenticated again, so the preflight request will succeed, then the browser can send the [actual request](http://www.asp.net/web-api/overview/security/enabling-cross-origin-requests-in-web-api).  
+
 .
 
 .
