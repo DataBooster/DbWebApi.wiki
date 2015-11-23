@@ -720,30 +720,27 @@ DbWebApiClient client = new DbWebApiClient("http://dbwebapi.dev.com/oradev/");
 
 //  client.HttpMethod = HttpMethod.Get;    // Default is POST
 
-// Synchronous call. If need asynchronous call, please use ExecAsJsonAsync(..) instead.
-DbWebApiResponse data = client.ExecAsJson("test_schema.prj_package.foo",
+// Synchronous call. If need asynchronous call, please use ExecAsync(..) instead.
+StoredProcedureResponse data = client.Exec("test_schema.prj_package.foo",
     new {
         inDate = new DateTime(2015, 3, 16)
         //, ... other input parameters, if any.
     });
-
-// You can either consume JObject[] (LINQ to JSON) directly or cast to your strong-type business class as below:
-IEnumerable<MyStrongTypeCls> strongTypeObjs = data.ResultSets[0].Select(j => j.ToObject<MyStrongTypeCls>());
 ```
-The second argument of ExecAsJson can be a dictionary that contains every parameters, or an anonymous type object that each property indicate a parameter name-value.  
-If an array of input parameter sets is passed into the second argument of ExecAsJson, the return will be an array -- DbWebApiResponse[].  
+The second argument of Exec can be a dictionary that contains every parameters, or an anonymous type object that each property indicate a parameter name-value.  
+If an array of input parameter sets is passed into the second argument of Exec, the return will be an array -- StoredProcedureResponse[].  
 `  
-If you just need the response content stream (E.g. CSV, Excel xlsx or generated text) to be stored as a file or transfer forward to somewhere else on the network, see below example, replacing ExecAsJson() by ExecRawAsync(), then [write the HTTP content to a stream](https://msdn.microsoft.com/en-us/library/hh138076.aspx) dicectly.
+If you just need the response content stream (E.g. CSV, Excel xlsx or generated text) to be stored as a file or transfer forward to somewhere else on the network, see below example, replacing Exec() by ExecAsStream().
 ``` CSharp
 ....
-var task = client.ExecRawAsync("test_schema.prj_package.foo",
+Stream stream = client.ExecAsStream("test_schema.prj_package.foo",
     new {
         inDate = new DateTime(2015, 3, 16)
         //, ... other input parameters, if any.
     });
 using (FileStream file = File.Create(...))
 {
-    task.Result.Content.CopyToAsync(file).Wait();
+    stream.CopyTo(file);
 }
 ```
 
