@@ -792,7 +792,7 @@ Alternatively, $.getDb can be used for HTTP GET if need be. All input parameters
 
 ##### Cross-domain  
 ###### CORS  
-The sample server projects _(.Net4.5/WebApi2 versions)_ in this repository have built-in support for CORS _(Cross-Origin Resource Sharing)_. You can change the "CorsOrigins" item of appSettings in the Web.config if you want to specify particular Origins.
+The sample server projects _(.Net4.5/WebApi2 versions)_ in this repository have built-in support for [CORS _(Cross-Origin Resource Sharing)_](http://www.asp.net/web-api/overview/security/enabling-cross-origin-requests-in-web-api). You can change the "CorsOrigins" item of appSettings in the Web.config if you want to specify particular Origins.
 ``` XML
 <configuration>
   <appSettings>
@@ -818,7 +818,7 @@ Usually the CORS preflight will fail by a 401 unauthorized error _(Access is den
 - Use HTTP GET method to avoid sending application/json (or xml) Content-Type header - _Browser never send any body in GET request._  
 $.getDb(...) can encode input JSON object into a special parameter in query string.  
 _But there is a limitation on length of the URL, large data still requires the use of POST method, see the next ways then:_
-- Attach cross-origin POST requests in any one very lightweight GET request's callback function, as in the following example:
+- Attach cross-origin POST request in any one very lightweight GET request's callback function, as in the following example:
 ``` javascript
     ....
     var input = {
@@ -830,17 +830,12 @@ _But there is a limitation on length of the URL, large data still requires the u
              function (data) {
                  ....
              });
-        ...
-        $.postDb('http://dbwebapi.dev.com/oradev/other_more', ...);
-        ...
     });
     ....
 ```
-Here $.getDb('.../WhoAmI') acts as a bootstrapper, it makes the browser to start an authentication handshake, once IIS authenticates the request, [the default behavior of IIS](https://msdn.microsoft.com/en-us/library/aa347548.aspx) will cache a token or ticket on the server for the connection, then the immediate preflight request on the same connection is not required to be authenticated again, so the preflight request will succeed, then the browser can continue the [actual CORS request](http://www.asp.net/web-api/overview/security/enabling-cross-origin-requests-in-web-api).  
-
-.
-
-.
+Here $.getDb('.../WhoAmI') acts as a bootstrapper, it makes the browser to start an authentication handshake in advance, once IIS authenticates the request, [the default behavior of IIS](https://msdn.microsoft.com/en-us/library/aa347548.aspx) will cache a token/ticket on the server for the connection, then the immediate preflight request on the same connection is not required to be authenticated again, so the preflight request will succeed, then the browser can continue the actual CORS request.  
+- HTML Form request _(Content-Type: application/x-www-form-urlencoded)_ and Multipart MIME request _(Content-Type: multipart/form-data)_ can also be used to send a fair amount of data to DbWebApi without preflight request.  
+_The limitation of these two media types' requests is, they can only carry input parameters for a single execution of DbWebApi on each call. If you need a bulk execution of DbWebApi on one call, only the former way (all sets of input parameters are further encapsulated in an outer JSON or XML array) can satisfy the use._
 
 .
 
