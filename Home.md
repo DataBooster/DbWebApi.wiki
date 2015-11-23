@@ -717,7 +717,6 @@ using DataBooster.DbWebApi.Client;
 ```
 ``` CSharp
 DbWebApiClient client = new DbWebApiClient("http://dbwebapi.dev.com/oradev/");
-
 //  client.HttpMethod = HttpMethod.Get;    // Default is POST
 
 // Synchronous call. If need asynchronous call, please use ExecAsync(..) instead.
@@ -727,8 +726,8 @@ StoredProcedureResponse data = client.Exec("test_schema.prj_package.foo",
         //, ... other input parameters, if any.
     });
 ```
-The second argument of Exec can be a dictionary that contains every parameters, or an anonymous type object that each property indicate a parameter name-value.  
-If an array of input parameter sets is passed into the second argument of Exec, the return will be an array -- StoredProcedureResponse[].  
+The second argument of Exec(...) can be a dictionary that contains every parameters, or an anonymous type object that each property indicate a parameter name-value.  
+If an array of input parameter sets is passed into the second argument of Exec(...), the return will be an array -- StoredProcedureResponse[].  
 `  
 If you just need the response content stream (E.g. CSV, Excel xlsx or generated text) to be stored as a file or transfer forward to somewhere else on the network, see below example, replacing Exec() by ExecAsStream().
 ``` CSharp
