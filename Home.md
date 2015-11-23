@@ -728,8 +728,7 @@ StoredProcedureResponse data = client.Exec("test_schema.prj_package.foo",
 ```
 The second argument of Exec(...) can be a dictionary that contains every parameters, or an anonymous type object that each property indicate a parameter name-value.  
 If an array of input parameter sets is passed into the second argument of Exec(...), the return will be an array -- StoredProcedureResponse[].  
-_All Exec... overloads will use HTTP POST method by default. You can change the default behavior to HTTP GET if need be. (as the comment line in above example code)_
-
+_All Exec... overloads will use HTTP POST method by default. You can change the default behavior to HTTP GET if need be. (as the comment line in above example code)_  
 .
 
 If you just need the response content stream (E.g. CSV, Excel xlsx or generated text) to be stored as a file or transfer forward to somewhere else on the network, see below example, replacing Exec() by ExecAsStream().
@@ -753,8 +752,8 @@ By default, the DbWebApiClient uses Windows authentication for the convenience o
 You can use jQuery.ajax easily to call the Web API, or you can use [DbWebApi Client JavaScript Library](http://www.nuget.org/packages/DataBooster.DbWebApi.Client.JS) to reduce repetitive coding.  
     Sample:
 ``` javascript
-    <script src="Scripts/jquery-2.1.3.js" type="text/javascript"></script>
-    <script src="Scripts/dbwebapi_client-1.0.8-alpha.js" type="text/javascript"></script>
+<script src="Scripts/jquery-2.1.3.js" type="text/javascript"></script>
+<script src="Scripts/dbwebapi_client-1.0.8-alpha.js" type="text/javascript"></script>
 ```
 ``` javascript
 <script type="text/javascript">
@@ -768,7 +767,7 @@ You can use jQuery.ajax easily to call the Web API, or you can use [DbWebApi Cli
     ....
 </script>
 ```
-The second argument of $.postDb - inputJson can be either a JSON string or a plain object. If it's a plain object, it will be converted by JSON.stringify before sending to the server. Below sample is equivalent to above sample.
+The second argument of $.postDb - _inputJson_ can be either a JSON string or a plain object. If it's a plain object, it will be converted by JSON.stringify before sending to the server. Below sample is equivalent to above sample.
 ``` javascript
     ....
     var input = {
