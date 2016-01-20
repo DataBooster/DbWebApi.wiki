@@ -76,6 +76,7 @@ With DbWebApi you can access SQL Server or Oracle package stored procedures out 
             - [Thousands or more](#thousands-or-more)
                 - [Table-Valued Parameters](#ps-table-valued-parameters)
                 - [PL/SQL Associative Array Parameters](#ps-associative-array-parameters)
+    - [Windows Command Line Client](#windows-command-line-client)
 - [Restrictions](#restrictions)
 - [NuGet](#nugget)
     - [Server packages](#server-side)
@@ -927,8 +928,11 @@ Invoke-RestMethod -UseDefaultCredentials -method Post -Uri "http://dbwebapi.test
 PowerShell is true powerful to do more solid work with less coding if being rationally utilized. Especially for back office system-integration applications, heterogeneous techniques across different systems can be leveraged by PowerShell's interoperability with consistent pipeline mechanism. It's also extremely handy to use PowerShell as a test/debug tool. In PowerShell, all data become visualized and extremely flexible to be quickly modified interactively.  
 
 #### Windows Command Line Client  
-On various occasions, conciseness is more useful than running performance. A generic Command-Line batch file to call the PowerShell Client may bring us much convenience. See [Invoke-DbWebApi.bat](https://github.com/DataBooster/DbWebApi/blob/master/Client/PowerShell/ClientModule/Invoke-DbWebApi.bat).
-
+On various occasions, conciseness is more important than running-performance. A generic Command-Line batch file to call the DbWebApi PowerShell Client may bring us much convenience. See [Invoke-DbWebApi.bat](https://github.com/DataBooster/DbWebApi/blob/master/Client/PowerShell/ClientModule/Invoke-DbWebApi.bat).  
+For example,
+```
+Invoke-DbWebApi.bat -Uri "http://dbwebapi.dev.com/oradev/test_schema.prj_package.your_sp" -Body "{inId:108,inDate:'2016-01-20T00:00:00Z'}"
+```
 
 ### Restrictions  
 * Only basic database data types are supported -- can be mapped to .NET Framework simple data types which implement the [IConvertible](https://msdn.microsoft.com/en-us/library/system.iconvertible.aspx) interface.
