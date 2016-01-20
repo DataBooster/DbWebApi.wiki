@@ -929,10 +929,11 @@ PowerShell is true powerful to do more solid work with less coding if being rati
 
 #### Windows Command Line Client  
 On various occasions, conciseness is more important than running-performance. A generic Command-Line batch file to call the DbWebApi PowerShell Client may bring us much convenience. See [Invoke-DbWebApi.bat](https://github.com/DataBooster/DbWebApi/blob/master/Client/PowerShell/ClientModule/Invoke-DbWebApi.bat).  
-For example,
+For usage example,
 ```
 Invoke-DbWebApi.bat -Uri "http://dbwebapi.dev.com/oradev/test_schema.prj_package.your_sp" -Body "{inId:108,inDate:'2016-01-20T00:00:00Z'}"
 ```
+To check what exact parameters will be sent to DbWebApi without really executing the stored procedure, you can append the _**-WhatIf -Verbose**_ switches to above command-line.
 
 ### Restrictions  
 * Only basic database data types are supported -- can be mapped to .NET Framework simple data types which implement the [IConvertible](https://msdn.microsoft.com/en-us/library/system.iconvertible.aspx) interface.
