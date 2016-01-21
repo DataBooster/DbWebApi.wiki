@@ -933,8 +933,8 @@ For usage example,
 ```bat
 Invoke-DbWebApi.bat -Uri "http://dbwebapi.dev.com/oradev/test_schema.prj_package.your_sp" -Body "{inId:108,inDate:'2016-01-20T00:00:00Z'}"
 ```
-<u>_Remarks_</u>  
-_The Invoke-DbWebApi.bat requires Windows PowerShell 3.0._  
+_<u>Remarks</u>_  
+_The Invoke-DbWebApi.bat requires Windows PowerShell 3.0 or higher._  
 To check what exact parameters will be sent to DbWebApi without really executing the stored procedure, you can append the _**-WhatIf -Verbose**_ switches to above command-line.
 
 
