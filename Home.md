@@ -960,6 +960,9 @@ To switch above from one NuGet package to another NuGet Package, simply uninstal
 #### Clients
 - [DbWebApi Client .Net Library](http://www.nuget.org/packages/DataBooster.DbWebApi.Client.Net)
 - [DbWebApi Client JavaScript Library](http://www.nuget.org/packages/DataBooster.DbWebApi.Client.JS)
+- [DbWebApi Client PowerShell Module on PowerShell Gallery](http://www.powershellgallery.com/packages/DbWebApi-Client)
+- [DbWebApi Client PowerShell Utility on NuGet Gallery](http://www.nuget.org/packages/DataBooster.DbWebApi.Client.PowerShell)
+
 
 ### SymbolSource
 Associated Symbols Packages with above NuGet Packages are also available in http://srv.symbolsource.org/pdb/Public.  
