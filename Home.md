@@ -675,13 +675,14 @@ Notes: The automatic naming conversion only applies to result sets' column-names
 For JSON, XML and xlsx responses, detail exception will be encapsulated into HttpResponseMessage with HTTP 500 error status if the Web API service encounters any problems. For the verbosity of errors to show in client side, it depends on your IncludeErrorDetailPolicy in HttpConfiguration. However, because CSV respone uses a push stream, the client side will always receive a HTTP 200 OK header without Content-Length field. If the server side encounter any exception subsequently, it would simply interrupt the http connection and the client would get a Receive Failure without any detail exception message.
 
 ### Permission Control
-The example project shows using an authorization filter [DbWebApiAuthorize] to restrict which user can execute which stored procedure, that will integrate with your own implementation of permissions checking.
+Access authorization is the only one thing you have to handle by yourself, and the approach depends on the granularity of control you want.  
+Control over the stored-procedure granularity is a simple and effective practice. The example project shows using an authorization filter [DbWebApiAuthorize] to restrict which user can execute which stored procedure, that should integrate with your own implementation of authorization checking.
 ``` CSharp
     public class MyDbWebApiAuthorization : IDbWebApiAuthorization
     {
-        public bool IsAuthorized(string userName, string storedProcedure)
+        public bool IsAuthorized(string userName, string storedProcedure, object state = null)
         {
-            // TO DO, to implementate your own authorization logic
+            // TO DO, to integrate with your own authorization implementation
             return true;	// If allow permission
             return false;	// If deny permission
         }
