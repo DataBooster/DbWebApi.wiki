@@ -676,7 +676,7 @@ For JSON, XML and xlsx responses, detail exception will be encapsulated into Htt
 
 ### Permission Control
 Access authorization is the only one thing you have to handle by yourself, and the approach depends on the granularity of control you want.  
-Control over the stored-procedure granularity is a simple and effective practice. The example project shows using an authorization filter [DbWebApiAuthorize] to restrict which user can execute which stored procedure, that should integrate with your own implementation of authorization checking.
+Control over the stored-procedure granularity is a simple and effective practice. The [example project](https://github.com/DataBooster/DbWebApi/blob/master/Server/Sample/MyDbWebApi/Controllers/DbWebApiController.cs) shows using an authorization filter [[DbWebApiAuthorize](https://github.com/DataBooster/DbWebApi/blob/master/Server/Sample/MyDbWebApi/Filters/MyDbWebApiAuthorization.cs)] to restrict which user can execute which stored procedure, that should integrate with your own implementation of authorization checking.
 ``` CSharp
     public class MyDbWebApiAuthorization : IDbWebApiAuthorization
     {
