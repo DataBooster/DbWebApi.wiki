@@ -128,7 +128,7 @@ namespace MyDbWebApi.Controllers
     {
         /// <param name="sp">Stored Procedure's fully qualified name</param>
         /// <param name="allParameters">Auto-binding from the request body</param>
-        [AcceptVerbs("GET", "POST", "PUT", "DELETE", "OPTIONS")]
+        [AcceptVerbs("GET", "POST", "PUT", "DELETE")]
         public HttpResponseMessage DynExecute(string sp, InputParameters allParameters)
         {
             // Supplement input parameters from URI query string.
