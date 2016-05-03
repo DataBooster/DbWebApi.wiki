@@ -382,8 +382,11 @@ If you don't have any item in the "inTvpCategories", but you still want to execu
 
 ###### Summary of Input Parameters and Execution Modes
 The service execution mode is determined by the input payload from client's HTTP request body.
-- When a HTTP client sends a GET request (without message body), DbWebApi works in single-execution mode only, and all input parameters are extracted from the URL query string;
-- When a HTTP client sends a POST (or PUT, DELETE) request, DbWebApi follows these rules:
+- When a HTTP client sends a GET request (without message body),  
+DbWebApi works in single-execution mode only, and all input parameters are extracted from the URL query string;
+- When a HTTP client sends a POST (or PUT, DELETE) request,  
+DbWebApi follows these rules:
+
 <table>
   <tr>
     <th>Input Payload<br/>(Sample JSON)</th>
