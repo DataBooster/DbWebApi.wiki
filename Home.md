@@ -269,116 +269,115 @@ BulkExecute reads bulk sets of parameters from the request message body only, it
 
 * <a name="associative-array-parameters"></a>[PL/SQL Associative Array Parameters](http://docs.oracle.com/cd/E51173_01/win.122/e17732/featOraCommand.htm#BABBDHBB) (Oracle):  
 In Oracle database, you can use PL/SQL Associative Array Parameters (Bulk Binds) to reduce loop overhead for performance sake _(avoid too many context switches between the PL/SQL and SQL engines)_. For example, in database side:
-``` SQL
-TYPE NUMBER_ARRAY IS TABLE OF NUMBER INDEX BY PLS_INTEGER;
+    ``` SQL
+    TYPE NUMBER_ARRAY IS TABLE OF NUMBER INDEX BY PLS_INTEGER;
 
-PROCEDURE WRITE_BULK_DATA
-(
-    inGroupID       PLS_INTEGER,
-    inItemValues    NUMBER_ARRAY,
-    RC1             OUT SYS_REFCURSOR
-);
+    PROCEDURE WRITE_BULK_DATA
+    (
+        inGroupID       PLS_INTEGER,
+        inItemValues    NUMBER_ARRAY,
+        RC1             OUT SYS_REFCURSOR
+    );
 
-```
-The payload JSON should look like:  
-``` JSON
-{
-    "inGroupID": 108,
-    "inItemValues": [
-                        0,
-                        1,
-                        0.618,
-                        1001,
-                        -3.1415926585
-                    ]
-}
-```
-
+    ```
+    The payload JSON should look like:
+    ``` JSON
+    {
+        "inGroupID": 108,
+        "inItemValues": [
+                            0,
+                            1,
+                            0.618,
+                            1001,
+                            -3.1415926585
+                        ]
+    }
+    ```
+    _Note: Oracle does not support passing null or empty arrays to PL/SQL Associative Array Parameters._
 * <a name="table-valued-parameters"></a>[Table-Valued Parameters](https://msdn.microsoft.com/en-us/library/bb675163.aspx) (SQL Server 2008+):  
 In SQL Server 2008 or later, [Table-Valued Parameter](https://msdn.microsoft.com/en-us/library/bb510489.aspx) provides an equifinality of Associative Array Bulk Binds, but the implementation styles have different looks. For example, in database side:
-``` SQL
-CREATE TYPE dbo.CategoryTableType AS TABLE
-    ( CategoryID int, Weight float(6), CategoryName nvarchar(50) )
+    ``` SQL
+    CREATE TYPE dbo.CategoryTableType AS TABLE
+        ( CategoryID int, Weight float(6), CategoryName nvarchar(50) )
 
-CREATE PROCEDURE dbo.usp_UpdateCategories 
-    (@inGroupID int, @inTvpCategories dbo.CategoryTableType READONLY)
-```
-The payload JSON should look like:  
-``` JSON
-{
-    "inGroupID": 108,
-    "inTvpCategories": [
-                           {
-                               "CategoryID": 1,
-                               "Weight": 0.15,
-                               "CategoryName": "Peach Blossom"
-                           },
-                           {
-                               "CategoryID": 2,
-                               "Weight": 0.38,
-                               "CategoryName": "Peony"
-                           },
-                           {
-                               "CategoryID": 3,
-                               "Weight": 0.26,
-                               "CategoryName": "Tulip"
-                           },
-                           {
-                               "CategoryID": 4,
-                               "Weight": 0.06,
-                               "CategoryName": "Cymbidium Orchis"
-                           },
-                           {
-                               "CategoryID": 5,
-                               "Weight": 0.18,
-                               "CategoryName": "Water Lily"
-                           }
-                       ]
-}
-```
-*Tips:  
-Unlike outer parameters bind-by-name (as above exampled "inGroupID" and "inTvpCategories"), Inside of the Table-Valued Parameter SQL Server actually behaves bind-by-position. No matter what you name those internal columns (as above exampled "CategoryID", "Weight", "CategoryName"), it made no difference to SQL Server. Below JSON input would get the same results as above.*
-``` JSON
-{
-    "inGroupID": 108,
-    "inTvpCategories": [
-                           {
-                               "C01": 1,
-                               "C02": 0.15,
-                               "C03": "Peach Blossom"
-                           },
-                           {
-                               "C01": 2,
-                               "C02": 0.38,
-                               "C03": "Peony"
-                           },
-                           {
-                               "C01": 3,
-                               "C02": 0.26,
-                               "C03": "Tulip"
-                           },
-                           {
-                               "C01": 4,
-                               "C02": 0.06,
-                               "C03": "Cymbidium Orchis"
-                           },
-                           {
-                               "C01": 5,
-                               "C02": 0.18,
-                               "C03": "Water Lily"
-                           }
-                       ]
-}
-```
-*According to this, you can control the order of properties in JSON Serialization by this sort of lazy way.*   
-Notes:  
-If you don't have any item in the "inTvpCategories", but you still want to execute the stored procedure dbo.usp_UpdateCategories with an empty table-value, please remove the whole "inTvpCategories" parameter from the JSON payload as below:
-``` JSON
-{
-    "inGroupID": 108
-}
-```
-
+    CREATE PROCEDURE dbo.usp_UpdateCategories 
+        (@inGroupID int, @inTvpCategories dbo.CategoryTableType READONLY)
+    ```
+    The payload JSON should look like:  
+    ``` JSON
+    {
+        "inGroupID": 108,
+        "inTvpCategories": [
+                               {
+                                   "CategoryID": 1,
+                                   "Weight": 0.15,
+                                   "CategoryName": "Peach Blossom"
+                               },
+                               {
+                                   "CategoryID": 2,
+                                   "Weight": 0.38,
+                                   "CategoryName": "Peony"
+                               },
+                               {
+                                   "CategoryID": 3,
+                                   "Weight": 0.26,
+                                   "CategoryName": "Tulip"
+                               },
+                               {
+                                   "CategoryID": 4,
+                                   "Weight": 0.06,
+                                   "CategoryName": "Cymbidium Orchis"
+                               },
+                               {
+                                   "CategoryID": 5,
+                                   "Weight": 0.18,
+                                   "CategoryName": "Water Lily"
+                               }
+                           ]
+    }
+    ```
+    *Tips:  
+    Unlike outer parameters bind-by-name (as above exampled "inGroupID" and "inTvpCategories"), Inside of the Table-Valued Parameter SQL Server actually behaves bind-by-position. No matter what you name those internal columns (as above exampled "CategoryID", "Weight", "CategoryName"), it made no difference to SQL Server. Below JSON input would get the same results as above.*
+    ``` JSON
+    {
+        "inGroupID": 108,
+        "inTvpCategories": [
+                               {
+                                   "C01": 1,
+                                   "C02": 0.15,
+                                   "C03": "Peach Blossom"
+                               },
+                               {
+                                   "C01": 2,
+                                   "C02": 0.38,
+                                   "C03": "Peony"
+                               },
+                               {
+                                   "C01": 3,
+                                   "C02": 0.26,
+                                   "C03": "Tulip"
+                               },
+                               {
+                                   "C01": 4,
+                                   "C02": 0.06,
+                                   "C03": "Cymbidium Orchis"
+                               },
+                               {
+                                   "C01": 5,
+                                   "C02": 0.18,
+                                   "C03": "Water Lily"
+                               }
+                           ]
+    }
+    ```
+    *According to this, you can control the order of properties in JSON Serialization by this sort of lazy way.*   
+    Note:  
+    If you don't have any item in the "inTvpCategories", but you still want to execute the stored procedure dbo.usp_UpdateCategories with an empty table-value, please remove the whole "inTvpCategories" parameter from the JSON payload as below:
+    ``` JSON
+    {
+        "inGroupID": 108
+    }
+    ```
 &nbsp;
 
 ###### Summary of Input Parameters and Execution Modes
