@@ -293,7 +293,7 @@ In Oracle database, you can use PL/SQL Associative Array Parameters (Bulk Binds)
                         ]
     }
     ```
-    _Note: Oracle does not support passing null or empty arrays to PL/SQL Associative Array Parameters._
+    _Note: Oracle does not support binding an empty array or null to a PL/SQL Associative Array Parameter._
 * <a name="table-valued-parameters"></a>[Table-Valued Parameters](https://msdn.microsoft.com/en-us/library/bb675163.aspx) (SQL Server 2008+):  
 In SQL Server 2008 or later, [Table-Valued Parameter](https://msdn.microsoft.com/en-us/library/bb510489.aspx) provides an equifinality of Associative Array Bulk Binds, but the implementation styles have different looks. For example, in database side:
     ``` SQL
