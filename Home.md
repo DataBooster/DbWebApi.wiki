@@ -1115,6 +1115,25 @@ Invoke-RestMethod -UseDefaultCredentials -method Post -Uri "http://dbwebapi.test
 *Using PowerShell array for large dataset, better to initialize an array with explicit size (instead of dynamic array with subsequent appending elements), otherwise most of performance will be lost in highly frequent memory reallocation, data copying over and over again.*  
 *You may notice that [Invoke-RestMethod](https://technet.microsoft.com/en-us/library/hh849971.aspx) takes many fixed arguments, to be lazier to type them all the time, you can import a convenient function [Invoke-DbWebApi](https://github.com/DataBooster/DbWebApi/blob/master/Client/PowerShell/ClientModule/Invoke-DbWebApi.Sample.ps1) from [DbWebApi-Client.psm1](https://github.com/DataBooster/DbWebApi/blob/master/Client/PowerShell/ClientModule/DbWebApi-Client.psm1) to further clean your PowerShell scripts. As a shell, PowerShell is much better at describing what to do, rather than how to do. Each Cmdlet or external service focuses on how to do. So keep PowerShell scripts as clean as possible will benefit the whole process flow in a clear thread.*
 
+If you like to automatically match all Associative Array Parameters to the CSV Columns (by names), above example can be refactored into a more generic script block as follows:
+``` PowerShell
+$csv = Import-Csv -Path "D:\Test\bulk-100s.csv";
+
+If ($csv.Length -gt 0) {
+    $plAAParams = [PSCustomObject]@{};
+
+    Get-Member -InputObject $csv[0] -MemberType *Property | ForEach-Object {
+        $inArray = @($null) * $csv.Length;
+
+        for ([int]$i = 0; $i -lt $csv.Length; $i++) {
+            $inArray[$i] = $csv[$i].($_.Name);
+        }
+        Add-Member -InputObject $plAAParams -MemberType NoteProperty -Name $_.Name -Value $inArray;
+    }
+    Invoke-RestMethod -UseDefaultCredentials -method Post -Uri "http://dbwebapi.test.net/oradev/test_schema.tst_package.bulk_write" -Body (ConvertTo-Json $plAAParams) -ContentType "application/json";
+}
+```
+
 PowerShell is true powerful to do more solid work with less coding if being rationally utilized. Especially for back office system-integration applications, heterogeneous techniques across different systems can be leveraged by PowerShell's interoperability with consistent pipeline mechanism. It's also extremely handy to use PowerShell as a test/debug tool. In PowerShell, all data become visualized and extremely flexible to be quickly modified interactively.  
 
 #### Windows Command Line Client  
