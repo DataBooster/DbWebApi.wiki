@@ -1084,7 +1084,7 @@ Invoke-RestMethod -UseDefaultCredentials -Method Post -Uri "http://dbwebapi.dev.
 - <a name="hundreds-or-less"></a>If you only have hundreds of records or less to post back to database, you can just encapsulate all records into an array, let the Web API server side implicitly perform the BulkExecute action. Following example shows how to load data from a local CSV file and post back into database:
 ``` PowerShell
 $impData = Import-Csv -Path "D:\Test\bulk-100s.csv";
-Invoke-RestMethod -UseDefaultCredentials -method Post -Uri "http://dbwebapi.test.net/oradev/test_schema.prj_package.write_row" -Body (ConvertTo-Json $impData) -ContentType "application/json";
+Invoke-RestMethod -UseDefaultCredentials -Method Post -Uri "http://dbwebapi.test.net/oradev/test_schema.prj_package.write_row" -Body (ConvertTo-Json $impData) -ContentType "application/json";
 ```
 Straightforwardly, any CSV columns that match the names in input parameters will be passed into the stored procedure.  
 By using PowerShell pipeline, if need, you can easily apply some data transformations, to do such as: column-parameter mapping or simple calculating by [select cmdlet](https://technet.microsoft.com/en-us/library/hh849895.aspx), data filtering by [where cmdlet](https://technet.microsoft.com/en-us/library/hh849715.aspx), some simple aggregation by [group cmdlet](https://technet.microsoft.com/en-us/library/hh849907.aspx), and data sorting by [sort cmdlet](https://technet.microsoft.com/en-us/library/hh849912.aspx), ... etc.
@@ -1092,24 +1092,24 @@ By using PowerShell pipeline, if need, you can easily apply some data transforma
     - <a name="ps-table-valued-parameters"></a>[Table-Valued Parameters](https://msdn.microsoft.com/en-us/library/bb510489.aspx) (SQL Server 2008+)  
 Basically just further wrap the array of records into a single parameter, like the second line in following example *(note that dbo.pck_bulk_write stored procedure is different from single row operation)*:
 ``` PowerShell
-$impData = Import-Csv -Path "D:\Test\bulk-100s.csv";
-$inpms = @{ tvpParam = $impData };
-Invoke-RestMethod -UseDefaultCredentials -method Post -Uri "http://dbwebapi.test.net/sqldev/dbo.pck_bulk_write" -Body (ConvertTo-Json $inpms) -ContentType "application/json";
+$csv = Import-Csv -Path "D:\Test\bulk-100s.csv";
+$inpms = @{ tvpParam = $csv };
+Invoke-RestMethod -UseDefaultCredentials -Method Post -Uri "http://dbwebapi.test.net/sqldev/dbo.pck_bulk_write" -Body (ConvertTo-Json $inpms) -ContentType "application/json";
 ```
 - 
     - <a name="ps-associative-array-parameters"></a>[PL/SQL Associative Array Parameters](http://docs.oracle.com/cd/E51173_01/win.122/e17732/featOraCommand.htm#ODPNT250) (Oracle)  
 Oracle uses another style,  each parameter must be separated as an array of primitive data type. See following example,
 ``` PowerShell
-$impData = Import-Csv -Path "D:\Test\bulk-100s.csv";
-$inpms = @{inItemIds=[int[]]@(0) * $impData.Length; inItemNames=[string[]]@("") * $import.Length; inItemValues=[decimal[]]@(0) * $import.Length; inBatchComment="This is a test load."};
+$csv = Import-Csv -Path "D:\Test\bulk-100s.csv";
+$inpms = @{inItemIds=[int[]]@(0) * $csv.Length; inItemNames=[string[]]@("") * $import.Length; inItemValues=[decimal[]]@(0) * $import.Length; inBatchComment="This is a test load."};
 [int]$i = 0;
-foreach ($item in $impData) {
+foreach ($item in $csv) {
     $inpms.inItemIds[$i] = $item.ItemId;
     $inpms.inItemNames[$i] = $item.ItemName;
     $inpms.inItemValues[$i] = $item.ItemValue;
     $i++;
 }
-Invoke-RestMethod -UseDefaultCredentials -method Post -Uri "http://dbwebapi.test.net/oradev/test_schema.tst_package.bulk_write" -Body (ConvertTo-Json $inpms) -ContentType "application/json";
+Invoke-RestMethod -UseDefaultCredentials -Method Post -Uri "http://dbwebapi.test.net/oradev/test_schema.tst_package.bulk_write" -Body (ConvertTo-Json $inpms) -ContentType "application/json";
 ```
 *Tips:*  
 *Using PowerShell array for large dataset, better to initialize an array with explicit size (instead of dynamic array with subsequent appending elements), otherwise most of performance will be lost in highly frequent memory reallocation, data copying over and over again.*  
@@ -1122,7 +1122,7 @@ $csv = Import-Csv -Path "D:\Test\bulk-100s.csv";
 If ($csv.Length -gt 0) {
     $plAAParams = [PSCustomObject]@{};
 
-    Get-Member -InputObject $csv[0] -MemberType *Property | ForEach-Object {
+    Get-Member -InputObject $csv[0] -MemberType Properties | ForEach-Object {
         $inArray = @($null) * $csv.Length;
 
         for ([int]$i = 0; $i -lt $csv.Length; $i++) {
@@ -1130,7 +1130,7 @@ If ($csv.Length -gt 0) {
         }
         Add-Member -InputObject $plAAParams -MemberType NoteProperty -Name $_.Name -Value $inArray;
     }
-    Invoke-RestMethod -UseDefaultCredentials -method Post -Uri "http://dbwebapi.test.net/oradev/test_schema.tst_package.bulk_write" -Body (ConvertTo-Json $plAAParams) -ContentType "application/json";
+    Invoke-RestMethod -UseDefaultCredentials -Method Post -Uri "http://dbwebapi.test.net/oradev/test_schema.tst_package.bulk_write" -Body (ConvertTo-Json $plAAParams) -ContentType "application/json";
 }
 ```
 
