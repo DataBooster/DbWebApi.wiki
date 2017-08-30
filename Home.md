@@ -1069,11 +1069,11 @@ For intranet scenarios, browsers settings can be managed by your system administ
 #### AngularJS Client
 Using the built-in [$http service](https://docs.angularjs.org/api/ng/service/$http) is a straightforward way for AngularJS client to invoke the Web API. For example,
 ``` JavaScript
-...
-return $http.post("http://dbwebapi.dev.com/oradev/test_schema.prj_package.foo", inputData, {withCredentials: true})
-            .then(function(response){
-                return response.data.ResultSets; 
-            });
+    ...
+    return $http.post(spUrl, inputData, {withCredentials: true})
+                .then(function(response){
+                    return response.data.ResultSets; 
+                });
 ```
 
 #### PowerShell Client  
