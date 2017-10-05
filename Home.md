@@ -279,7 +279,6 @@ In Oracle database, you can use PL/SQL Associative Array Parameters (Bulk Binds)
         inItemValues    DBMS_UTILITY.NUMBER_ARRAY := NUMBER_EMPTY_ARRAY,
         RC1             OUT SYS_REFCURSOR
     );
-
     ```
     The payload JSON should look like:
     ``` JSON
