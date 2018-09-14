@@ -1099,6 +1099,28 @@ import { DbwebapiClientModule } from 'dbwebapi-client';
 })
 export class AppModule { }
 ```
+Then your Angular service can inherit from DbWebApiClient class, as shown in the following example:
+``` typescript
+import { Injectable } from "@angular/core";
+import { HttpClient } from "@angular/common/http";
+import { Observable } from "rxjs";
+import { map } from 'rxjs/operators';
+
+import { DbWebApiClient } from 'dbwebapi-client';
+
+@Injectable({ providedIn: 'root' })
+export class MyDbWebApiService extends DbWebApiClient {
+    constructor(_http: HttpClient) { super(_http, 'http://my-base-url-path.'); }
+
+    invokeMyStoredProcedure(inParams: object): Observable<MyTypescriptModel> {
+        return super.post('my_stored_procedure', inParams).pipe(map(data => new MyTypescriptModel(data.ResultSets)));
+    }
+}
+```
+The example method will return an Observable MyTypescriptModel instance if the **constructor** of MyTypescriptModel class transforms flat result sets to local hierarchical data model.
+
+If you need to control the details of http options (such as: credentials, headers), you can use the property `httpOptions` to set it up.
+
 
 #### PowerShell Client  
 In Windows PowerShell 3.0 or higher, [Invoke-RestMethod](https://technet.microsoft.com/en-us/library/hh849971.aspx) cmdlet is readily available. See following sample:
