@@ -73,6 +73,7 @@ With DbWebApi you can access SQL Server or Oracle package stored procedures in a
             - [JSONP](#jsonp-added-server-lib-v124-client-js-v108-alpha)
             - [IE option](#ie-option)
     - [AngularJS Client](#angularjs-client)
+    - [Angular 6+ Client](#angular-6-client)
     - [PowerShell Client](#powershell-client)
         - [Bulk Data Post Back](#bulk-data-post-back)
             - [Hundreds or less](#hundreds-or-less)
@@ -1075,6 +1076,28 @@ Using the built-in [$http service](https://docs.angularjs.org/api/ng/service/$ht
                 .then(function(response){
                     return response.data.ResultSets; 
                 });
+```
+
+#### Angular 6+ Client
+If your project is Angular 6.0 or higher, the npm package **dbwebapi-client** can be used to simplify your http client coding.
+```
+> npm i dbwebapi-client
+```
+app.module.ts
+``` typescript
+import { DbwebapiClientModule } from 'dbwebapi-client';
+
+@NgModule({
+  declarations: [ // ...
+  ],
+  imports: [ // ...
+    DbwebapiClientModule.forRoot()
+  ],
+  providers: [ // ...
+  ],
+  bootstrap: [AppComponent]
+})
+export class AppModule { }
 ```
 
 #### PowerShell Client  
