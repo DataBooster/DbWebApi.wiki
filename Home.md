@@ -1013,6 +1013,7 @@ Usually the CORS preflight will fail by a 401 unauthorized error _(Access is den
 - If the preflight request fails, the browser would never send the actual cross-origin request at all.
 
 <u>There are several ways to get around this uncomfortable issue</u>:
+- Enable anonymous authentication at the IIS level, and disable anonymous authentication at the `web.config` level and the web API authorization filter level.
 - Use HTTP GET method to avoid sending application/json (or xml) Content-Type header - _Browser never send any body in GET request._  
 $.getDb(...) can encode input JSON object into a special parameter in query string.  
 _But there is a limitation on length of the URL, large data still requires the use of POST method, see the next ways then:_
@@ -1079,7 +1080,7 @@ Using the built-in [$http service](https://docs.angularjs.org/api/ng/service/$ht
 ```
 
 #### Angular 6+ Client
-If your project is Angular 6.0 or higher, the npm package **dbwebapi-client** can be used to simplify your http client coding.
+If your project is Angular 6.0 or higher, the npm package [**dbwebapi-client**](https://www.npmjs.com/package/dbwebapi-client) can be used to simplify your http client coding.
 ```
 > npm i dbwebapi-client
 ```
@@ -1117,7 +1118,7 @@ export class MyDbWebApiService extends DbWebApiClient {
     }
 }
 ```
-The example method will return an Observable MyTypescriptModel instance if the **constructor** of MyTypescriptModel class transforms flat result sets to local hierarchical data model.
+_The example method will return an Observable MyTypescriptModel instance if the **constructor** of MyTypescriptModel class transforms flat result sets to local hierarchical data model._
 
 If you need to control the details of http options (such as: credentials, headers), you can use the property `httpOptions` to set it up.
 
