@@ -1126,10 +1126,8 @@ _The example method will return an Observable MyTypescriptModel instance if the 
 
 If you need to control the details of http options (such as: credentials, headers), you can use the property `httpOptions` to set it up.
 
-
 #### Python(3+) Client
-Specifically for JSON-request=>JSON-response with Windows single sign-on authentication, the PyPi package [**simple-rest-call**](https://pypi.org/project/simple-rest-call/) can be leveraged to simplify your Python client.
-
+Specifically for `JSON-request=>JSON-response` with Windows single sign-on authentication, the PyPi package [**simple-rest-call**](https://pypi.org/project/simple-rest-call/) can be leveraged to simplify your Python client.
 
 #### PowerShell Client  
 In Windows PowerShell 3.0 or higher, [Invoke-RestMethod](https://technet.microsoft.com/en-us/library/hh849971.aspx) cmdlet is readily available. See following sample:
