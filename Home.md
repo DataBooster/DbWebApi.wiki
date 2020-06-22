@@ -77,9 +77,9 @@ If the client further wraps a batch of parameter sets into an array as the HTTP 
         - [Cross-domain](#cross-domain)
             - [CORS](#cors)
             - [JSONP](#jsonp-added-server-lib-v124-client-js-v108-alpha)
-            - [IE option](#ie-option)
     - [AngularJS Client](#angularjs-client)
     - [Angular 6+ Client](#angular-6-client)
+    - [Python(3+) Client](#python-3-client)
     - [PowerShell Client](#powershell-client)
         - [Bulk Data Post Back](#bulk-data-post-back)
             - [Hundreds or less](#hundreds-or-less)
@@ -1071,10 +1071,6 @@ which will include JSONP support by default. If you don't want to support JSONP,
 ``` CSharp
     config.RegisterDbWebApi(supportJsonp: false);
 ```
-###### IE option
-The third option is to change IE setting if neither of above options is applicable to your situation.  
-For intranet scenarios, browsers settings can be managed by your system administrator centralizedly.
-![](https://github.com/DataBooster/DbWebApi/blob/master/Doc/Images/ie9-cors.png)
 
 
 #### AngularJS Client
@@ -1129,6 +1125,10 @@ export class MyDbWebApiService extends DbWebApiClient {
 _The example method will return an Observable MyTypescriptModel instance if the **constructor** of MyTypescriptModel class transforms flat result sets to local hierarchical data model._
 
 If you need to control the details of http options (such as: credentials, headers), you can use the property `httpOptions` to set it up.
+
+
+#### Python(3+) Client
+Specifically for JSON-request=>JSON-response with Windows single sign-on authentication, the PyPi package [**simple-rest-call**](https://pypi.org/project/simple-rest-call/) can be leveraged to simplify your Python client.
 
 
 #### PowerShell Client  
