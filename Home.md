@@ -79,7 +79,7 @@ If the client further wraps a batch of parameter sets into an array as the HTTP 
             - [JSONP](#jsonp-added-server-lib-v124-client-js-v108-alpha)
     - [AngularJS Client](#angularjs-client)
     - [Angular 6+ Client](#angular-6-client)
-    - [Python(3+) Client](#python-3-client)
+    - [Python(3+) Client](#python3-client)
     - [PowerShell Client](#powershell-client)
         - [Bulk Data Post Back](#bulk-data-post-back)
             - [Hundreds or less](#hundreds-or-less)
